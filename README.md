@@ -18,6 +18,34 @@ A serverless SaaS architecture for authenticated APIs, tenant workspaces and bac
 
 This release contains the architecture specification, editable diagrams, configuration contracts and local validation tools. Terraform resources, the reference application and the product CLI remain pending implementation. [Delivery status](IMPLEMENTATION-STATUS.md)
 
+## Architecture
+
+![High-level AWS architecture with private frontend delivery, authenticated API and tenant-scoped data](architecture/diagrams/high-level.png)
+
+CloudFront serves the frontend from private S3 through Origin Access Control and routes API requests to API Gateway. Cognito issues access tokens through a separate identity flow. Lambda verifies tenant membership, role and resource ownership before accessing DynamoDB. The event-enabled profiles add EventBridge, SQS, workers and dead-letter queues.
+
+[14 architecture diagrams](architecture/diagrams/README.md) · [Architecture decisions](ARCHITECTURE-DECISIONS.md) · [Threat model](architecture/threat-model/README.md)
+
+## Quick start
+
+From the repository root, use Python 3.10 or later to validate the architecture files and generate the source package.
+
+**PowerShell**
+
+```powershell
+python .\scripts\validate.py
+python .\scripts\package.py
+```
+
+**Bash**
+
+```bash
+python3 scripts/validate.py
+python3 scripts/package.py
+```
+
+The package command writes the architecture ZIP, per-file manifest and SHA-256 checksum. Both commands run on Linux and Windows in every check. [Full quick start and contract tests](QUICKSTART.md) · [Compatibility](COMPATIBILITY.md) · [Future buyer deployment](docs/DEPLOYMENT.md)
+
 ## Business value
 
 For SaaS founders, engineering leads and architecture consultants defining an AWS product before implementation. The deliverable makes tenant boundaries, data ownership and background processing explicit enough to review and scope the build.
@@ -42,14 +70,6 @@ The sample returns `eligible` on first delivery and `duplicate` on replay. A mis
 python scripts/replay.py
 ```
 
-## Architecture
-
-![High-level AWS architecture with private frontend delivery, authenticated API and tenant-scoped data](architecture/diagrams/high-level.png)
-
-CloudFront serves the frontend from private S3 through Origin Access Control and routes API requests to API Gateway. Cognito issues access tokens through a separate identity flow. Lambda verifies tenant membership, role and resource ownership before accessing DynamoDB. The event-enabled profiles add EventBridge, SQS, workers and dead-letter queues.
-
-[14 architecture diagrams](architecture/diagrams/README.md) · [Architecture decisions](ARCHITECTURE-DECISIONS.md) · [Threat model](architecture/threat-model/README.md)
-
 ## Capabilities
 
 The architecture specifies the following controls and application responsibilities.
@@ -72,27 +92,20 @@ The target application uses React, TypeScript and Vite with Python Lambda handle
 
 All profile examples start in Development Mode with tenant isolation and authorization required. WAF and point-in-time recovery default to disabled. Custom domains and customer-managed KMS require explicit configuration during implementation. The product is designed to operate independently, with shared-resource ownership contracts for future portfolio integration. [Configuration and ownership](docs/CONFIGURATION.md) · [Profile contracts](docs/PROFILES.md) · [Costs](COST-ESTIMATION.md)
 
-## Quick start
+## Security and assurance
 
-From the repository root, use Python 3.10 or later to validate the architecture files and generate the source package.
+**On every change:** GitHub Actions runs 11 contract and replay tests, the architecture validator and packaging on Linux and Windows. [See the results](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/workflows/checks.yml)
 
-**PowerShell**
+The design requires verified identity, canonical memberships and tenant-specific resource access in every profile. Platform administration and tenant administration have distinct responsibilities. The API origin retains independent authentication and throttling, and optional CloudFront WAF has an explicitly documented coverage boundary. [Controls](SECURITY.md) · [Tenant authorization flow](architecture/diagrams/authorization.svg) · [AWS Well-Architected alignment](docs/WELL-ARCHITECTED.md)
 
-```powershell
-python .\scripts\validate.py
-python .\scripts\package.py
-```
+Bounded queries, concurrency limits, outbox publication and idempotency address scaling and retry behavior. Hot tenants and shared service quotas require load testing. Lambda versions, frontend artifacts, infrastructure state and data recovery have separate procedures. The cost model defines three workload scenarios, with regional prices and numeric estimates pending verification. [Operational trade-offs](docs/OPERATIONS.md) · [Cost methodology](COST-ESTIMATION.md)
 
-**Bash**
-
-```bash
-python3 scripts/validate.py
-python3 scripts/package.py
-```
-
-The package command writes the architecture ZIP, per-file manifest and SHA-256 checksum. Both commands run on Linux and Windows in every check. [Full quick start and contract tests](QUICKSTART.md) · [Compatibility](COMPATIBILITY.md) · [Future buyer deployment](docs/DEPLOYMENT.md)
+The recorded local run passed **eight contract tests**, repeated after extraction in a fresh virtual environment. Architecture validation reported **zero errors**, the packaged file manifest matched its hashes, and two equivalent ZIP builds produced the same SHA-256. These results cover the published architecture and schemas. Application isolation tests, Terraform validation, security scanners, complete product installation and live AWS integration remain pending. [Validation evidence](VALIDATION.md) · [Engineering report](FINAL-ENGINEERING-REPORT.md)
 
 ## Repository map
+
+<details>
+<summary><b>Show the folders</b></summary>
 
 | Path | Purpose |
 | --- | --- |
@@ -104,17 +117,16 @@ The package command writes the architecture ZIP, per-file manifest and SHA-256 c
 | [scripts](scripts/) | Local architecture validation and deterministic ZIP packaging |
 | [tests](tests/) | Configuration invariants and event-schema acceptance checks |
 
-## Security and assurance
-
-**On every change:** GitHub Actions runs 11 contract and replay tests, the architecture validator and packaging on Linux and Windows. [See the results](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/workflows/checks.yml)
-
-The design requires verified identity, canonical memberships and tenant-specific resource access in every profile. Platform administration and tenant administration have distinct responsibilities. The API origin retains independent authentication and throttling, and optional CloudFront WAF has an explicitly documented coverage boundary. [Controls](SECURITY.md) · [Tenant authorization flow](architecture/diagrams/authorization.svg) · [AWS Well-Architected alignment](docs/WELL-ARCHITECTED.md)
-
-Bounded queries, concurrency limits, outbox publication and idempotency address scaling and retry behavior. Hot tenants and shared service quotas require load testing. Lambda versions, frontend artifacts, infrastructure state and data recovery have separate procedures. The cost model defines three workload scenarios, with regional prices and numeric estimates pending verification. [Operational trade-offs](docs/OPERATIONS.md) · [Cost methodology](COST-ESTIMATION.md)
-
-The recorded local run passed **eight contract tests**, repeated after extraction in a fresh virtual environment. Architecture validation reported **zero errors**, the packaged file manifest matched its hashes, and two equivalent ZIP builds produced the same SHA-256. These results cover the published architecture and schemas. Application isolation tests, Terraform validation, security scanners, complete product installation and live AWS integration remain pending. [Validation evidence](VALIDATION.md) · [Engineering report](FINAL-ENGINEERING-REPORT.md)
+</details>
 
 ## Delivery and commercial enquiries
+
+[Download Architecture V3](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/releases/tag/architecture-v3) · [Delivery status](IMPLEMENTATION-STATUS.md) · [Commercial scope](PRODUCT.md) · [License status](LICENSE)
+
+To scope an engagement, [contact Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) with your intended use, existing environment and acceptance requirements. Licensing, implementation, pricing and support are agreed separately; no managed service or SLA is included by this repository.
+
+<details>
+<summary><b>What is included and what remains to be agreed</b></summary>
 
 Architecture V3 is an architecture and implementation-planning package. It can support a scoped design review or future build engagement, subject to agreed licensing.
 
@@ -127,11 +139,9 @@ Architecture V3 is an architecture and implementation-planning package. It can s
 
 **Evaluation path:** review the tenant and stack contracts → validate the architecture package → agree application requirements → define implementation milestones and acceptance tests.
 
-[Download Architecture V3](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/releases/tag/architecture-v3) · [Delivery status](IMPLEMENTATION-STATUS.md) · [Commercial scope](PRODUCT.md) · [License status](LICENSE)
-
 The ZIP includes a per-file SHA-256 manifest and outer checksum. Release assets are versioned snapshots. Target version 1.0.0 describes the planned platform, not a completed application. Final use and redistribution rights require an owner-approved license.
 
-To scope an engagement, [contact Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) with your intended use, existing environment and acceptance requirements. Licensing, implementation, pricing and support are agreed separately; no managed service or SLA is included by this repository.
+</details>
 
 ## Author and credentials
 

@@ -18,6 +18,36 @@ Arquitectura SaaS serverless para APIs autenticadas, espacios de trabajo por ten
 
 **Estado de entrega:** especificación, diagramas editables, contratos y herramientas de validación local. Los recursos Terraform, la aplicación y la CLI del producto permanecen pendientes. [Estado de implementación](IMPLEMENTATION-STATUS.md)
 
+## Arquitectura
+
+![Arquitectura AWS con frontend privado, API autenticada y datos por tenant](architecture/diagrams/high-level.png)
+
+El diseño propone CloudFront con S3 privado mediante OAC y enrutamiento de API a API Gateway. Cognito emite tokens mediante un flujo separado. Los handlers Lambda deberán verificar membresía, rol y propiedad antes de acceder a DynamoDB. Los perfiles con eventos incorporan EventBridge, SQS, workers y colas de errores.
+
+[14 diagramas editables](architecture/diagrams/README.md) · [Decisiones](ARCHITECTURE-DECISIONS.md) · [Modelo de amenazas](architecture/threat-model/README.md)
+
+## Inicio rápido
+
+Con Python 3.10 o posterior, desde la raíz del repositorio:
+
+**PowerShell**
+
+```powershell
+python .\scripts\validate.py
+python .\scripts\package.py
+```
+
+**Bash**
+
+```bash
+python3 scripts/validate.py
+python3 scripts/package.py
+```
+
+Los comandos validan archivos y generan el ZIP de arquitectura con manifiesto y checksum. No despliegan infraestructura. Ambos se ejecutan en Linux y Windows en cada comprobación.
+
+[Inicio rápido y pruebas de contratos](QUICKSTART.md) · [Compatibilidad](COMPATIBILITY.md) · [Diseño de despliegue futuro](docs/DEPLOYMENT.md)
+
 ## Valor para el negocio
 
 Para fundadores SaaS, responsables de ingeniería y consultores que definen el producto antes de implementarlo. La entrega permite revisar límites de acceso, propiedad de datos y comportamiento asíncrono como parte del alcance de construcción.
@@ -42,14 +72,6 @@ El ejemplo devuelve `eligible` en la primera entrega y `duplicate` al repetirla.
 python scripts/replay.py
 ```
 
-## Arquitectura
-
-![Arquitectura AWS con frontend privado, API autenticada y datos por tenant](architecture/diagrams/high-level.png)
-
-El diseño propone CloudFront con S3 privado mediante OAC y enrutamiento de API a API Gateway. Cognito emite tokens mediante un flujo separado. Los handlers Lambda deberán verificar membresía, rol y propiedad antes de acceder a DynamoDB. Los perfiles con eventos incorporan EventBridge, SQS, workers y colas de errores.
-
-[14 diagramas editables](architecture/diagrams/README.md) · [Decisiones](ARCHITECTURE-DECISIONS.md) · [Modelo de amenazas](architecture/threat-model/README.md)
-
 ## Capacidades especificadas y perfiles
 
 - Entrega privada, HTTPS, cabeceras de seguridad y caché autenticada desactivada.
@@ -70,28 +92,6 @@ Los ejemplos parten en Development Mode con autorización y aislamiento requerid
 
 [Configuración](docs/CONFIGURATION.md) · [Perfiles](docs/PROFILES.md) · [Datos](docs/DATA-MODEL.md) · [Stacks](docs/STACK-CONTRACTS.md) · [Costos](COST-ESTIMATION.md)
 
-## Inicio rápido
-
-Con Python 3.10 o posterior, desde la raíz del repositorio:
-
-**PowerShell**
-
-```powershell
-python .\scripts\validate.py
-python .\scripts\package.py
-```
-
-**Bash**
-
-```bash
-python3 scripts/validate.py
-python3 scripts/package.py
-```
-
-Los comandos validan archivos y generan el ZIP de arquitectura con manifiesto y checksum. No despliegan infraestructura. Ambos se ejecutan en Linux y Windows en cada comprobación.
-
-[Inicio rápido y pruebas de contratos](QUICKSTART.md) · [Compatibilidad](COMPATIBILITY.md) · [Diseño de despliegue futuro](docs/DEPLOYMENT.md)
-
 ## Seguridad y validación
 
 **En cada cambio:** GitHub Actions ejecuta 11 pruebas de contratos y reintentos, el validador de arquitectura y el empaquetado en Linux y Windows. [Ver los resultados](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/workflows/checks.yml)
@@ -106,6 +106,9 @@ Estos resultados validan documentos y esquemas. Quedan pendientes aislamiento re
 
 ## Mapa del repositorio
 
+<details>
+<summary><b>Ver las carpetas</b></summary>
+
 | Ruta | Contenido |
 | --- | --- |
 | [architecture](architecture/) | Especificación, diagramas y amenazas |
@@ -114,7 +117,16 @@ Estos resultados validan documentos y esquemas. Quedan pendientes aislamiento re
 | [docs](docs/) | Datos, stacks y operación prevista |
 | [scripts](scripts/) / [tests](tests/) | Validación, empaquetado y contratos |
 
+</details>
+
 ## Entrega y consultas comerciales
+
+[Descargar Architecture V3](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/releases/tag/architecture-v3) · [Estado de entrega](IMPLEMENTATION-STATUS.md) · [Alcance comercial](PRODUCT.md) · [Licencia](LICENSE)
+
+Para definir un proyecto, [contacta a Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) e indica el uso previsto, tu entorno actual y los criterios de aceptación. Licencia, implementación, precio y soporte se acuerdan por separado. El repositorio no incluye un servicio gestionado ni un SLA.
+
+<details>
+<summary><b>Qué incluye y qué falta acordar</b></summary>
 
 Architecture V3 es un paquete de arquitectura y planificación. Puede sustentar una revisión de diseño o una futura implementación con licencia y alcance acordados.
 
@@ -127,11 +139,9 @@ Architecture V3 es un paquete de arquitectura y planificación. Puede sustentar 
 
 **Ruta de evaluación:** revisar tenants y stacks → validar el paquete → acordar requisitos de aplicación → definir hitos de implementación y pruebas de aceptación.
 
-[Descargar Architecture V3](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/releases/tag/architecture-v3) · [Estado de entrega](IMPLEMENTATION-STATUS.md) · [Alcance comercial](PRODUCT.md) · [Licencia](LICENSE)
-
 El ZIP incluye manifiesto SHA-256 y checksum externo. Cada release conserva su versión fija. La versión objetivo 1.0.0 corresponde a la plataforma prevista, todavía no completada. Los derechos de uso y redistribución requieren licencia aprobada por el propietario.
 
-Para definir un proyecto, [contacta a Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) e indica el uso previsto, tu entorno actual y los criterios de aceptación. Licencia, implementación, precio y soporte se acuerdan por separado. El repositorio no incluye un servicio gestionado ni un SLA.
+</details>
 
 ## Autor y credenciales
 
