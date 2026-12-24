@@ -1,6 +1,6 @@
 # Serverless SaaS Architecture — ficha comercial
 
-[English](COMMERCIAL-BRIEF.md) · [Documentación técnica](README.es.md) · [Selector de soluciones](https://github.com/emanuelgm1998-byte/emanuelgm1998-byte/blob/main/SOLUTIONS.es.md)
+[English](COMMERCIAL-BRIEF.md) · [Documentación técnica](README.es.md) · [Selector de soluciones](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.es.md)
 
 ## Cuándo conviene empezar aquí
 

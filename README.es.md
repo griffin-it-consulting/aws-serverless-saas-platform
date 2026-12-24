@@ -24,7 +24,7 @@ Para fundadores SaaS, responsables de ingeniería y consultores que definen el p
 
 **Resultado de una evaluación:** un escenario de tenant trazado desde identidad hasta datos y trabajos asíncronos, una lista de decisiones pendientes y criterios para contratar la implementación. Esta edición entrega el diseño; no contiene aplicación SaaS ni recursos Terraform desplegables.
 
-[Ficha comercial y evaluación](COMMERCIAL-BRIEF.es.md) · [Elegir otra solución](https://github.com/emanuelgm1998-byte/emanuelgm1998-byte/blob/main/SOLUTIONS.es.md)
+[Ficha comercial y evaluación](COMMERCIAL-BRIEF.es.md) · [Elegir otra solución](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.es.md)
 
 ### ¿Qué ocurre si un trabajo llega dos veces?
 
@@ -119,7 +119,7 @@ Architecture V3 es un paquete de arquitectura y planificación. Puede sustentar 
 
 **Ruta de evaluación:** revisar tenants y stacks → validar el paquete → acordar requisitos de aplicación → definir hitos de implementación y pruebas de aceptación.
 
-[Descargar Architecture V3](https://github.com/emanuelgm1998-byte/aws-serverless-saas-platform/releases/tag/architecture-v3) · [Estado de entrega](IMPLEMENTATION-STATUS.md) · [Alcance comercial](PRODUCT.md) · [Licencia](LICENSE)
+[Descargar Architecture V3](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/releases/tag/architecture-v3) · [Estado de entrega](IMPLEMENTATION-STATUS.md) · [Alcance comercial](PRODUCT.md) · [Licencia](LICENSE)
 
 El ZIP incluye manifiesto SHA-256 y checksum externo. Cada release conserva su versión fija. La versión objetivo 1.0.0 corresponde a la plataforma prevista, todavía no completada. Los derechos de uso y redistribución requieren licencia aprobada por el propietario.
 
@@ -127,7 +127,7 @@ Para definir un proyecto, [contacta a Emanuel Gonzalez Michea](https://www.linke
 
 ## Autor y credenciales
 
-**Emanuel Gonzalez Michea** · [GitHub](https://github.com/emanuelgm1998-byte) · [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
+**Emanuel Gonzalez Michea** · [GitHub](https://github.com/griffin-it-consulting) · [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
 
 Selecciona una insignia para verificar la credencial en Credly.
 

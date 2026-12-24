@@ -1,6 +1,6 @@
 # Serverless SaaS Architecture — commercial brief
 
-[Español](COMMERCIAL-BRIEF.es.md) · [Technical documentation](README.md) · [Solution selector](https://github.com/emanuelgm1998-byte/emanuelgm1998-byte/blob/main/SOLUTIONS.md)
+[Español](COMMERCIAL-BRIEF.es.md) · [Technical documentation](README.md) · [Solution selector](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.md)
 
 ## When this is the right starting point
 
