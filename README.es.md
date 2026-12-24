@@ -1,16 +1,22 @@
-![AWS Serverless SaaS Platform con el grifo dorado](assets/banner.png)
+<div align="center">
+
+<a href="https://github.com/griffin-it-consulting"><img src="assets/griffin-mark.png" alt="Griffin IT Consulting" width="60"></a>
 
 # AWS Serverless SaaS Platform
 
 **Define los límites entre clientes y prueba los reintentos antes de construir la aplicación SaaS.**
 
-Edición de arquitectura V3 · Plataforma objetivo 1.0.0 · Serie 04/07 · [English](README.md)
+[![Estado de las pruebas](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/workflows/checks.yml)
+
+Serie de arquitectura AWS 04/07 &nbsp;·&nbsp; Edición de arquitectura V3 &nbsp;·&nbsp; Plataforma objetivo 1.0.0 &nbsp;·&nbsp; [English](README.md)
+
+[Arquitectura](#arquitectura) &nbsp;·&nbsp; [Inicio rápido](#inicio-rápido) &nbsp;·&nbsp; [Validación](#seguridad-y-validación) &nbsp;·&nbsp; [Consultas comerciales](#entrega-y-consultas-comerciales)
+
+</div>
 
 Arquitectura SaaS serverless para APIs autenticadas, espacios de trabajo por tenant y procesamiento asíncrono en la cuenta AWS del comprador. Cinco contratos de stack separan infraestructura compartida, identidad, datos, servicios y entrega web.
 
 **Estado de entrega:** especificación, diagramas editables, contratos y herramientas de validación local. Los recursos Terraform, la aplicación y la CLI del producto permanecen pendientes. [Estado de implementación](IMPLEMENTATION-STATUS.md)
-
-[Arquitectura](#arquitectura) · [Inicio rápido](#inicio-rápido) · [Validación](#seguridad-y-validación) · [Consultas comerciales](#entrega-y-consultas-comerciales)
 
 ## Valor para el negocio
 
@@ -82,11 +88,13 @@ python3 scripts/validate.py
 python3 scripts/package.py
 ```
 
-Los comandos validan archivos y generan el ZIP de arquitectura con manifiesto y checksum. No despliegan infraestructura. La ejecución Windows fue comprobada; Linux nativo sigue pendiente.
+Los comandos validan archivos y generan el ZIP de arquitectura con manifiesto y checksum. No despliegan infraestructura. Ambos se ejecutan en Linux y Windows en cada comprobación.
 
 [Inicio rápido y pruebas de contratos](QUICKSTART.md) · [Compatibilidad](COMPATIBILITY.md) · [Diseño de despliegue futuro](docs/DEPLOYMENT.md)
 
 ## Seguridad y validación
+
+**En cada cambio:** GitHub Actions ejecuta 11 pruebas de contratos y reintentos, el validador de arquitectura y el empaquetado en Linux y Windows. [Ver los resultados](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/workflows/checks.yml)
 
 La arquitectura requiere identidad verificada, membresías canónicas y acceso por tenant en cada operación. Distingue administración de plataforma y de tenant. El origen API conserva autenticación y límites propios; la cobertura del WAF opcional se documenta explícitamente.
 
@@ -127,9 +135,12 @@ Para definir un proyecto, [contacta a Emanuel Gonzalez Michea](https://www.linke
 
 ## Autor y credenciales
 
-**Emanuel Gonzalez Michea** · [GitHub](https://github.com/griffin-it-consulting) · [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
+**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
 
-Selecciona una insignia para verificar la credencial en Credly.
+<a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" height="40" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a> &nbsp; <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" height="40" alt="CompTIA Security+ ce" title="CompTIA Security+ ce"></a>
 
-<a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" width="126" height="126" alt="AWS Certified Developer – Associate"></a>
-<a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" width="126" height="126" alt="CompTIA Security+ ce Certification"></a>
+<div align="center">
+
+← [03 Container Platform](https://github.com/griffin-it-consulting/aws-container-platform/blob/main/README.es.md) &nbsp;·&nbsp; [Toda la serie](https://github.com/griffin-it-consulting#serie-de-arquitectura-aws) &nbsp;·&nbsp; [05 Cloud Security & CSPM](https://github.com/griffin-it-consulting/aws-cloud-security-platform/blob/main/README.es.md) →
+
+</div>

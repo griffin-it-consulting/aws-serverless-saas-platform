@@ -41,9 +41,10 @@ def validate():
         for start, end, _ in diagram['edges']:
             if not (0 <= start < len(diagram['nodes']) and 0 <= end < len(diagram['nodes'])):
                 errors.append(f'Invalid edge in {name}')
-    forbidden = list(ROOT.glob('.github/workflows/*.y*ml'))
+    # Only the read-only checks workflow is allowed: this edition deploys nothing.
+    forbidden = [p for p in ROOT.glob('.github/workflows/*.y*ml') if p.name != 'checks.yml']
     if forbidden:
-        errors.append('Architecture edition should not introduce remote workflows')
+        errors.append('Architecture edition should only include the checks workflow')
     for error in errors:
         print(error, file=sys.stderr)
     print(json.dumps({'files_checked': checked, 'diagrams': len(catalog), 'errors': len(errors)}))

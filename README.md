@@ -1,16 +1,22 @@
-![AWS Serverless SaaS Platform, Architecture Series 04/07, with a gold griffin](assets/banner.png)
+<div align="center">
+
+<a href="https://github.com/griffin-it-consulting"><img src="assets/griffin-mark.png" alt="Griffin IT Consulting" width="60"></a>
 
 # AWS Serverless SaaS Platform
 
 **Define tenant boundaries and test job retries before building the SaaS application.**
 
-Architecture edition V3 · Platform target 1.0.0 · Series 04/07 · [Español](README.es.md)
+[![Check status](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/workflows/checks.yml)
+
+AWS Architecture Series 04/07 &nbsp;·&nbsp; Architecture edition V3 &nbsp;·&nbsp; Platform target 1.0.0 &nbsp;·&nbsp; [Español](README.es.md)
+
+[Architecture](#architecture) &nbsp;·&nbsp; [Quick start](#quick-start) &nbsp;·&nbsp; [Validation](#security-and-assurance) &nbsp;·&nbsp; [Commercial enquiries](#delivery-and-commercial-enquiries)
+
+</div>
 
 A serverless SaaS architecture for authenticated APIs, tenant workspaces and background jobs in the buyer's AWS account. The design brings together private frontend delivery, Cognito identity and tenant-scoped data access. Five stack contracts separate shared infrastructure, persistent identity and data, application services and edge delivery.
 
 This release contains the architecture specification, editable diagrams, configuration contracts and local validation tools. Terraform resources, the reference application and the product CLI remain pending implementation. [Delivery status](IMPLEMENTATION-STATUS.md)
-
-[Architecture](#architecture) · [Quick start](#quick-start) · [Validation](#security-and-assurance) · [Commercial enquiries](#delivery-and-commercial-enquiries)
 
 ## Business value
 
@@ -84,7 +90,7 @@ python3 scripts/validate.py
 python3 scripts/package.py
 ```
 
-The package command writes the architecture ZIP, per-file manifest and SHA-256 checksum. Windows execution has been checked locally. Linux-native execution remains untested. [Full quick start and contract tests](QUICKSTART.md) · [Compatibility](COMPATIBILITY.md) · [Future buyer deployment](docs/DEPLOYMENT.md)
+The package command writes the architecture ZIP, per-file manifest and SHA-256 checksum. Both commands run on Linux and Windows in every check. [Full quick start and contract tests](QUICKSTART.md) · [Compatibility](COMPATIBILITY.md) · [Future buyer deployment](docs/DEPLOYMENT.md)
 
 ## Repository map
 
@@ -99,6 +105,8 @@ The package command writes the architecture ZIP, per-file manifest and SHA-256 c
 | [tests](tests/) | Configuration invariants and event-schema acceptance checks |
 
 ## Security and assurance
+
+**On every change:** GitHub Actions runs 11 contract and replay tests, the architecture validator and packaging on Linux and Windows. [See the results](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/workflows/checks.yml)
 
 The design requires verified identity, canonical memberships and tenant-specific resource access in every profile. Platform administration and tenant administration have distinct responsibilities. The API origin retains independent authentication and throttling, and optional CloudFront WAF has an explicitly documented coverage boundary. [Controls](SECURITY.md) · [Tenant authorization flow](architecture/diagrams/authorization.svg) · [AWS Well-Architected alignment](docs/WELL-ARCHITECTED.md)
 
@@ -127,9 +135,12 @@ To scope an engagement, [contact Emanuel Gonzalez Michea](https://www.linkedin.c
 
 ## Author and credentials
 
-**Emanuel Gonzalez Michea** · [GitHub](https://github.com/griffin-it-consulting) · [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
+**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
 
-Select a badge to verify the credential on Credly.
+<a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" height="40" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a> &nbsp; <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" height="40" alt="CompTIA Security+ ce" title="CompTIA Security+ ce"></a>
 
-<a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" width="126" height="126" alt="AWS Certified Developer – Associate"></a>
-<a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" width="126" height="126" alt="CompTIA Security+ ce Certification"></a>
+<div align="center">
+
+← [03 Container Platform](https://github.com/griffin-it-consulting/aws-container-platform) &nbsp;·&nbsp; [Full series](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/README.en.md#aws-architecture-series) &nbsp;·&nbsp; [05 Cloud Security & CSPM](https://github.com/griffin-it-consulting/aws-cloud-security-platform) →
+
+</div>
