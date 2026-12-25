@@ -4,146 +4,141 @@
 
 # AWS Serverless SaaS Platform
 
-**Define tenant boundaries and test job retries before building the SaaS application.**
+**Decide how to keep each client company's data apart, and what has to be built, before you program your SaaS.**
 
 [![Check status](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/workflows/checks.yml)
 
-AWS Architecture Series 04/07 &nbsp;·&nbsp; Architecture edition V3 &nbsp;·&nbsp; Platform target 1.0.0 &nbsp;·&nbsp; [Español](README.es.md)
-
-[Architecture](#architecture) &nbsp;·&nbsp; [Quick start](#quick-start) &nbsp;·&nbsp; [Validation](#security-and-assurance) &nbsp;·&nbsp; [Commercial enquiries](#delivery-and-commercial-enquiries)
+[Try it](#try-it) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [Scope](#scope) &nbsp;·&nbsp; [Contact](#contact) &nbsp;·&nbsp; [Español](README.es.md)
 
 </div>
 
-A serverless SaaS architecture for authenticated APIs, tenant workspaces and background jobs in the buyer's AWS account. The design brings together private frontend delivery, Cognito identity and tenant-scoped data access. Five stack contracts separate shared infrastructure, persistent identity and data, application services and edge delivery.
+## The problem
 
-This release contains the architecture specification, editable diagrams, configuration contracts and local validation tools. Terraform resources, the reference application and the product CLI remain pending implementation. [Delivery status](IMPLEMENTATION-STATUS.md)
+You are going to build software that several companies will use at once. Before paying for development, someone has to answer:
+
+- How do you stop one company from seeing another company's data?
+- Who can create, read, change or delete each thing?
+- What happens if a background job runs twice?
+- Which parts have to be built, and in what order?
+
+Finding these gaps halfway through development means redoing work.
+
+## What this demonstration delivers
+
+It is the design of software for several companies (SaaS) on AWS serverless services, ready to review and discuss before it is programmed.
+
+**It is a design, not an application.** It does not include the software, or the Terraform code to create it in AWS. What does run today is the design validation and an example of repeated jobs.
+
+| Question | What you can look at |
+| --- | --- |
+| How are companies kept apart? | [Access rules](architecture/diagrams/authorization.svg) and a [data model](docs/DATA-MODEL.md) per company |
+| What could go wrong? | A [threat model](architecture/threat-model/README.md) |
+| What if a job is repeated? | An example that detects the repeat and rejects another company's job |
+| What has to be built? | [Five parts](docs/STACK-CONTRACTS.md) with their boundaries and dependencies |
+| What will it cost? | A [guide to calculating it](COST-ESTIMATION.md) for three usage scenarios, without prices yet |
+
+## Try it
+
+Everything here runs on your computer. You need Git and Python 3.10 or later. No AWS account is needed and nothing is created in AWS.
+
+**Windows (PowerShell)**
+
+```powershell
+git clone https://github.com/griffin-it-consulting/aws-serverless-saas-platform.git
+cd aws-serverless-saas-platform
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-test.txt
+.\.venv\Scripts\python.exe scripts/replay.py
+.\.venv\Scripts\python.exe scripts/validate.py
+```
+
+**Linux (Bash)**
+
+```bash
+git clone https://github.com/griffin-it-consulting/aws-serverless-saas-platform.git
+cd aws-serverless-saas-platform
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-test.txt
+.venv/bin/python scripts/replay.py
+.venv/bin/python scripts/validate.py
+```
+
+The first example sends the same fictitious job in four situations:
+
+| Situation | Response |
+| --- | --- |
+| It arrives for the first time | `eligible` (can be processed) |
+| It arrives again | `duplicate` |
+| It belongs to another company | `owner_mismatch` (rejected) |
+| The company is inactive | `inactive_tenant` (rejected) |
+
+The example works in memory. A real system must store this control durably. `validate.py` checks the design's files and diagrams.
+
+[Tests and package](QUICKSTART.md)
 
 ## Architecture
 
-![High-level AWS architecture with private frontend delivery, authenticated API and tenant-scoped data](architecture/diagrams/high-level.png)
+![Proposed design: users, CloudFront, private storage, API, authorization and database](architecture/diagrams/high-level.png)
 
-CloudFront serves the frontend from private S3 through Origin Access Control and routes API requests to API Gateway. Cognito issues access tokens through a separate identity flow. Lambda verifies tenant membership, role and resource ownership before accessing DynamoDB. The event-enabled profiles add EventBridge, SQS, workers and dead-letter queues.
+The design proposes a web page delivered by CloudFront, sign-in with Cognito and an API built on Lambda functions. Every operation must check the company, the role and the owner of the data before reaching DynamoDB.
 
-[14 architecture diagrams](architecture/diagrams/README.md) · [Architecture decisions](ARCHITECTURE-DECISIONS.md) · [Threat model](architecture/threat-model/README.md)
-
-## Quick start
-
-From the repository root, use Python 3.10 or later to validate the architecture files and generate the source package.
-
-**PowerShell**
-
-```powershell
-python .\scripts\validate.py
-python .\scripts\package.py
-```
-
-**Bash**
-
-```bash
-python3 scripts/validate.py
-python3 scripts/package.py
-```
-
-The package command writes the architecture ZIP, per-file manifest and SHA-256 checksum. Both commands run on Linux and Windows in every check. [Full quick start and contract tests](QUICKSTART.md) · [Compatibility](COMPATIBILITY.md) · [Future buyer deployment](docs/DEPLOYMENT.md)
-
-## Business value
-
-For SaaS founders, engineering leads and architecture consultants defining an AWS product before implementation. The deliverable makes tenant boundaries, data ownership and background processing explicit enough to review and scope the build.
-
-| Team need | Delivered mechanism | Practical value |
-| --- | --- | --- |
-| Define tenant access before coding | Membership, authorization and tenant-scoped data contracts | Establish the access rules that implementation and tests must enforce. |
-| Separate application and infrastructure ownership | Five stack contracts and architecture decisions | Identify dependencies, state boundaries and handover responsibilities. |
-| Plan asynchronous behavior and recovery | Outbox, queue, idempotency and failure-flow specifications | Scope worker implementation and operational acceptance. |
-
-**Evaluation outcome:** one tenant scenario traced from identity through data and background jobs, an open-decision list and criteria for scoping implementation. This edition delivers the design; it contains no deployable SaaS application or Terraform resources.
-
-[Commercial brief and evaluation](COMMERCIAL-BRIEF.md) · [Choose another solution](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.md)
-
-### What happens when the same job arrives twice?
-
-The sample returns `eligible` on first delivery and `duplicate` on replay. A mismatched tenant returns `owner_mismatch`. This exercise compares a synthetic event with a job snapshot in memory. A production worker still needs durable, atomic processing.
-
-**Run locally** · Python 3.10+ with [requirements-test.txt](requirements-test.txt) · [Implementation](scripts/replay.py) · [Tests](tests/test_replay.py)
-
-```sh
-python scripts/replay.py
-```
-
-## Capabilities
-
-The architecture specifies the following controls and application responsibilities.
-
-- **Private delivery.** S3 Block Public Access, CloudFront OAC, HTTPS, security headers and optional custom domains. SPA routing preserves API errors, and authenticated API caching is disabled.
-- **Identity and tenant isolation.** Cognito Authorization Code with PKCE, verified access tokens and backend-owned memberships. Pool tenants share infrastructure, with permission and resource ownership checks on every operation.
-- **Data access.** DynamoDB partition keys scoped to tenants, bounded queries, validated pagination and optimistic versions. Sensitive writes require transactional authorization checks.
-- **Event processing.** A transactional outbox, EventBridge routing, SQS buffering and idempotent worker transitions. Delivery and processing failures have separate recovery paths.
-- **Operations and delivery.** Independent Lambda roles, versions, aliases and concurrency limits. CloudWatch telemetry, retention and budget notifications accompany five separately owned stack contracts and reviewed future deployment.
-
-The target application uses React, TypeScript and Vite with Python Lambda handlers. Its workspace covers login, tenant selection, resource CRUD, membership administration and job status. The planned local sandbox uses separate test identity and data adapters. [Application and local design](architecture/ARCHITECTURE.md) · [Data model](docs/DATA-MODEL.md) · [Stack contracts](docs/STACK-CONTRACTS.md)
-
-## Profiles and integration
-
-| Profile | Defined scope | Intended use |
-| --- | --- | --- |
-| Starter | Authenticated API, tenant CRUD, private frontend and baseline monitoring | Initial SaaS application with a small footprint |
-| Professional | Starter plus events, queues, workers and extended operations | SaaS teams with asynchronous workloads |
-| Enterprise | Shared core, environment governance and explicitly selected controls | Multiple controlled environments |
-
-All profile examples start in Development Mode with tenant isolation and authorization required. WAF and point-in-time recovery default to disabled. Custom domains and customer-managed KMS require explicit configuration during implementation. The product is designed to operate independently, with shared-resource ownership contracts for future portfolio integration. [Configuration and ownership](docs/CONFIGURATION.md) · [Profile contracts](docs/PROFILES.md) · [Costs](COST-ESTIMATION.md)
-
-## Security and assurance
-
-**On every change:** GitHub Actions runs 11 contract and replay tests, the architecture validator and packaging on Linux and Windows. [See the results](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/workflows/checks.yml)
-
-The design requires verified identity, canonical memberships and tenant-specific resource access in every profile. Platform administration and tenant administration have distinct responsibilities. The API origin retains independent authentication and throttling, and optional CloudFront WAF has an explicitly documented coverage boundary. [Controls](SECURITY.md) · [Tenant authorization flow](architecture/diagrams/authorization.svg) · [AWS Well-Architected alignment](docs/WELL-ARCHITECTED.md)
-
-Bounded queries, concurrency limits, outbox publication and idempotency address scaling and retry behavior. Hot tenants and shared service quotas require load testing. Lambda versions, frontend artifacts, infrastructure state and data recovery have separate procedures. The cost model defines three workload scenarios, with regional prices and numeric estimates pending verification. [Operational trade-offs](docs/OPERATIONS.md) · [Cost methodology](COST-ESTIMATION.md)
-
-The recorded local run passed **eight contract tests**, repeated after extraction in a fresh virtual environment. Architecture validation reported **zero errors**, the packaged file manifest matched its hashes, and two equivalent ZIP builds produced the same SHA-256. These results cover the published architecture and schemas. Application isolation tests, Terraform validation, security scanners, complete product installation and live AWS integration remain pending. [Validation evidence](VALIDATION.md) · [Engineering report](FINAL-ENGINEERING-REPORT.md)
-
-## Repository map
+[14 editable diagrams](architecture/diagrams/README.md) · [Design decisions](ARCHITECTURE-DECISIONS.md) · [Specification](architecture/ARCHITECTURE.md)
 
 <details>
-<summary><b>Show the folders</b></summary>
+<summary><b>Technical details</b></summary>
 
-| Path | Purpose |
+- **Access.** Cognito with PKCE, verified tokens and memberships stored on the server.
+- **Data.** DynamoDB keys per company, bounded queries and version control.
+- **Jobs.** Transactional outbox, EventBridge, SQS and separate dead-letter queues.
+- **Planned application.** React, TypeScript and Python on Lambda.
+- **Profiles.** `starter` covers the basic application. `professional` adds events and queues. `enterprise` adds per-environment control. They are design configurations: they do not create resources yet.
+
+[Configuration](docs/CONFIGURATION.md) · [Operations](docs/OPERATIONS.md) · [AWS Well-Architected](docs/WELL-ARCHITECTED.md)
+
+| Folder | Contents |
 | --- | --- |
-| [architecture](architecture/) | Architecture specification, fourteen editable diagrams and threat model |
-| [config](config/) | Draft configuration schema and YAML example |
-| [profiles](profiles/) | Starter, Professional and Enterprise input contracts |
-| [contracts](contracts/) | Versioned background-job event schema |
-| [docs](docs/) | Data model, stack ownership, operations and deployment design |
-| [scripts](scripts/) | Local architecture validation and deterministic ZIP packaging |
-| [tests](tests/) | Configuration invariants and event-schema acceptance checks |
+| [architecture](architecture/) | Specification, diagrams and threat model |
+| [contracts](contracts/) / [config](config/) | Event and configuration formats |
+| [docs](docs/) | Data, parts, operations and future deployment |
+| [scripts](scripts/) / [tests](tests/) | Validation, example and tests |
 
 </details>
 
-## Delivery and commercial enquiries
+## Scope
 
-[Download Architecture V3](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/releases/tag/architecture-v3) · [Delivery status](IMPLEMENTATION-STATUS.md) · [Commercial scope](PRODUCT.md) · [License status](LICENSE)
+**This is a demonstration with fictitious data.** The companies, jobs and configurations are examples. They do not come from a client, and this repository reports no client results.
 
-To scope an engagement, [contact Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) with your intended use, existing environment and acceptance requirements. Licensing, implementation, pricing and support are agreed separately; no managed service or SLA is included by this repository.
+**What was checked.** On [24 December 2026](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/runs/51613915937), GitHub Actions passed 11 contract and repetition tests, the design validation and packaging, on Linux and Windows. The same checks run on every change.
 
-<details>
-<summary><b>What is included and what remains to be agreed</b></summary>
+**What still has to be built**
 
-Architecture V3 is an architecture and implementation-planning package. It can support a scoped design review or future build engagement, subject to agreed licensing.
+- The web page, the API, the background jobs and the database.
+- The Terraform code and the installers.
+- The tests that prove one company cannot read another company's data.
 
-| Included in this edition | Separate implementation scope |
-| --- | --- |
-| Architecture specification, 14 editable diagrams and decisions | Terraform resources and deployment automation |
-| Identity, tenancy, data and event contracts | Frontend, API, workers and product CLI |
-| Profile examples, schemas and eight contract tests | Runtime authorization, isolation, load and recovery tests |
-| Operating design, cost methodology and deterministic source ZIP | Live AWS integration, verified estimates and production acceptance |
+**What has not been deployed or tested in AWS.** Nothing in this design has been created in an AWS account. Separation between companies, load and recovery are described but not proven.
 
-**Evaluation path:** review the tenant and stack contracts → validate the architecture package → agree application requirements → define implementation milestones and acceptance tests.
+**Other limits**
 
-The ZIP includes a per-file SHA-256 manifest and outer checksum. Release assets are versioned snapshots. Target version 1.0.0 describes the planned platform, not a completed application. Final use and redistribution rights require an owner-approved license.
+- Companies would share infrastructure and service quotas. One with heavy use can affect the others, and that needs load testing.
+- The web application firewall (WAF) and point-in-time database recovery are off in the profiles.
+- The automated checks do not include security scanners.
 
-</details>
+**Costs and safety.** Running the examples creates no AWS charges. Building and operating the system would, and there is no estimate in dollars yet. A budget alert warns but does not stop spending. [Security](SECURITY.md)
 
-## Author and credentials
+[Full validation record](VALIDATION.md)
+
+## Contact
+
+**Next step: a review of your SaaS design.** It can start with one type of data and one background job. The result can be a permissions table, a list of open decisions and a staged build plan. [Contact Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) and say who will use the system, what data it will store and how many companies you expect.
+
+Scope, price and support are agreed separately. This repository does not include a managed service or a service-level agreement (SLA). The project is independent and is not affiliated with or endorsed by AWS.
+
+[Proposed pilot](COMMERCIAL-BRIEF.md) · [What it covers](PRODUCT.md) · [Compare the AWS demonstrations](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.md) · [Published design](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/releases/tag/architecture-v3)
+
+**License.** Terms are pending. No commercial use or redistribution is granted today. [License status](LICENSE)
+
+## Author
 
 **Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
 
@@ -151,6 +146,6 @@ The ZIP includes a per-file SHA-256 manifest and outer checksum. Release assets 
 
 <div align="center">
 
-← [03 Container Platform](https://github.com/griffin-it-consulting/aws-container-platform) &nbsp;·&nbsp; [Full series](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/README.en.md#aws-architecture-series) &nbsp;·&nbsp; [05 Cloud Security & CSPM](https://github.com/griffin-it-consulting/aws-cloud-security-platform) →
+More demonstrations: [Container Platform](https://github.com/griffin-it-consulting/aws-container-platform) &nbsp;·&nbsp; [Business Automation](https://github.com/griffin-it-consulting/aws-ai-business-automation) &nbsp;·&nbsp; [View all](https://github.com/griffin-it-consulting)
 
 </div>

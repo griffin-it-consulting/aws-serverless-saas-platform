@@ -4,7 +4,7 @@
 
 ## Cuándo conviene empezar aquí
 
-Un fundador SaaS o responsable de ingeniería necesita acordar acceso por tenant, propiedad de datos y comportamiento asíncrono antes de encargar la implementación. La entrega disponible es Arquitectura V3: especificaciones, catorce diagramas editables, cinco contratos de stack, ejemplos de configuración y validación local.
+Un fundador SaaS o responsable de ingeniería necesita acordar acceso por tenant, propiedad de datos y comportamiento asíncrono antes de encargar la implementación. La entrega disponible es un paquete de arquitectura: especificaciones, catorce diagramas editables, cinco contratos de stack, ejemplos de configuración y validación local.
 
 La aplicación, los recursos Terraform y la CLI del producto no están implementados. Una aplicación lista para desplegar requiere un alcance de implementación separado.
 
@@ -24,7 +24,7 @@ Son entregables propuestos para acordar con el comprador; no documentos personal
 
 ## Aceptación y transferencia
 
-La evidencia registrada cubre ocho pruebas de contratos, validación arquitectónica y empaquetado reproducible. Comienza por el [inicio rápido](QUICKSTART.md) y revisa el [informe de validación](VALIDATION.md).
+La evidencia registrada cubre 11 pruebas de contratos y repetición, validación arquitectónica y empaquetado reproducible. Comienza por el [inicio rápido](QUICKSTART.md) y revisa el [informe de validación](VALIDATION.md).
 
 El servicio de arquitectura concluye cuando el comprador acepta la matriz de acceso, las decisiones de propiedad, los supuestos abiertos y el plan de implementación. La aceptación futura del software requiere además pruebas ejecutables de autorización y aislamiento, despliegue, carga y recuperación. La validez del diseño no demuestra esas propiedades en ejecución.
 

@@ -1,10 +1,8 @@
-# Architecture specification V3
-
-AWS Architecture Series 04/07 · AWS Serverless SaaS Platform · target product version 1.0.0
+# Architecture specification
 
 ## Status and scope
 
-This repository edition publishes the architecture specification and machine-readable contracts. Terraform resources, application, production CLI and deployment automation remain implementation work. Diagrams depict the approved target. Use IMPLEMENTATION-STATUS.md to assess readiness.
+This repository edition publishes the architecture specification and machine-readable contracts. Terraform resources, application, production CLI and deployment automation remain implementation work. Diagrams depict the proposed design. See [what is not implemented](../VALIDATION.md#not-implemented).
 
 ## Trust boundaries
 

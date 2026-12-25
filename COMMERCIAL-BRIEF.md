@@ -4,7 +4,7 @@
 
 ## When this is the right starting point
 
-A SaaS founder or engineering lead needs to agree tenant access, data ownership and asynchronous behavior before commissioning an implementation. The available deliverable is Architecture V3: specifications, fourteen editable diagrams, five stack contracts, configuration examples and local validation tools.
+A SaaS founder or engineering lead needs to agree tenant access, data ownership and asynchronous behavior before commissioning an implementation. The available deliverable is an architecture package: specifications, fourteen editable diagrams, five stack contracts, configuration examples and local validation tools.
 
 The application, Terraform resources and product CLI are not implemented. A requirement for an application that can be deployed immediately needs a separate implementation engagement.
 
@@ -24,7 +24,7 @@ These are proposed evaluation deliverables to agree with the buyer, not customer
 
 ## Acceptance and handover
 
-The recorded package evidence covers eight contract tests, architecture validation and reproducible packaging. Start with the [quick start](QUICKSTART.md) and inspect the [validation report](VALIDATION.md).
+The recorded package evidence covers 11 contract and replay tests, architecture validation and reproducible packaging. Start with the [quick start](QUICKSTART.md) and inspect the [validation report](VALIDATION.md).
 
 An architecture engagement is complete when the buyer accepts the access matrix, ownership decisions, unresolved assumptions and implementation plan. Future software acceptance additionally needs executable authorization and isolation tests, deployment, load and recovery evidence. A valid design package alone does not establish those runtime properties.
 

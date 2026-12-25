@@ -24,8 +24,6 @@ def package():
     manifest = {
         'product': 'aws-serverless-saas-platform',
         'edition': 'architecture',
-        'architecture_revision': 'V3',
-        'target_product_version': '1.0.0',
         'files': {name: hashlib.sha256(data).hexdigest() for name, data in files},
     }
     manifest_data = (json.dumps(manifest, indent=2, sort_keys=True) + '\n').encode('utf-8')
