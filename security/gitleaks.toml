@@ -1,0 +1,9 @@
+title = "Serverless SaaS architecture source"
+[extend]
+useDefault = true
+# manifest.json lists one SHA-256 per file. Only values that are exactly a hash are allowed there.
+[[allowlists]]
+description = "File hashes in the package manifest"
+condition = "AND"
+paths = ['''^(.*[\\/])?manifest\.json$''']
+regexes = ['''^[0-9a-f]{64}$''']

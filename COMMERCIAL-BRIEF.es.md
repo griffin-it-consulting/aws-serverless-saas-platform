@@ -1,37 +1,46 @@
-# Serverless SaaS Architecture — ficha comercial
+# AWS Serverless SaaS — piloto propuesto
 
-[English](COMMERCIAL-BRIEF.md) · [Documentación técnica](README.es.md) · [Selector de soluciones](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.es.md)
+[English](COMMERCIAL-BRIEF.md) · [Ver la demostración](README.es.md) · [Comparar las demostraciones AWS](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.es.md)
 
-## Cuándo conviene empezar aquí
+Para quienes van a construir un software que usarán varias empresas y quieren cerrar el diseño antes de programar.
 
-Un fundador SaaS o responsable de ingeniería necesita acordar acceso por tenant, propiedad de datos y comportamiento asíncrono antes de encargar la implementación. La entrega disponible es un paquete de arquitectura: especificaciones, catorce diagramas editables, cinco contratos de stack, ejemplos de configuración y validación local.
+## Qué decides con el piloto
 
-La aplicación, los recursos Terraform y la CLI del producto no están implementados. Una aplicación lista para desplegar requiere un alcance de implementación separado.
+**¿Cómo se separan los datos de cada empresa, y qué hay que construir primero?**
 
-## Una evaluación arquitectónica acotada
+1. Elegimos un tipo de dato y una tarea en segundo plano.
+2. Definimos quién puede crear, ver, cambiar y borrar ese dato.
+3. Recorremos la tarea: qué pasa si falla, si se repite o si es de otra empresa.
+4. Ordenamos el trabajo de construcción por etapas.
 
-Selecciona un objeto de negocio y un trabajo asíncrono. Aporta el modelo de tenants, roles de membresía, ciclo de datos, carga esperada y requisitos de recuperación. Revisa quién puede crear, leer, modificar y eliminar el objeto; después recorre publicación, procesamiento, reintentos y recuperación del trabajo.
+## Qué recibes
 
-| Actividad de revisión | Evidencia a producir en el servicio |
+| Entregable | Está completo cuando |
 | --- | --- |
-| Mapear roles y propiedad de recursos | Matriz de acceso con casos de rechazo entre tenants |
-| Asignar un propietario a cada recurso | Dependencias y decisiones de propiedad del estado |
-| Recorrer el trabajo asíncrono | Contrato de evento, regla de idempotencia y responsables de recuperación |
-| Ejecutar las verificaciones de arquitectura | Resultados de validación y preguntas de diseño pendientes |
-| Definir la construcción | Backlog priorizado y plan de aceptación de la aplicación |
+| Tabla de permisos | Incluye los casos que deben rechazarse entre empresas |
+| Lista de decisiones | Cada una tiene un responsable o una fecha para resolverla |
+| Plan de construcción | Cada etapa indica cómo se comprobará que está terminada |
 
-Son entregables propuestos para acordar con el comprador; no documentos personalizados ya incluidos en el repositorio.
+Son entregables propuestos. El alcance final, el precio y los plazos se acuerdan por escrito antes de empezar.
 
-## Aceptación y transferencia
+## Qué necesito de ti
 
-La evidencia registrada cubre 11 pruebas de contratos y repetición, validación arquitectónica y empaquetado reproducible. Comienza por el [inicio rápido](QUICKSTART.md) y revisa el [informe de validación](VALIDATION.md).
+- Una descripción del producto y de quién lo usará.
+- Los datos que guardará, sin ejemplos reales.
+- Cuántas empresas esperas y con qué uso.
 
-El servicio de arquitectura concluye cuando el comprador acepta la matriz de acceso, las decisiones de propiedad, los supuestos abiertos y el plan de implementación. La aceptación futura del software requiere además pruebas ejecutables de autorización y aislamiento, despliegue, carga y recuperación. La validez del diseño no demuestra esas propiedades en ejecución.
+No envíes contraseñas, claves de acceso ni datos de clientes. Tú conservas el control de tus cuentas y autorizas cada cambio.
 
-## Alcance comercial
+## Qué está probado y qué no
 
-La propuesta debe identificar revisor, responsables de decisión, escenario, rondas de revisión y artefactos de transferencia. Implementación, servicios AWS, licencia y soporte operativo son partidas separadas. El acceso público no concede derechos de uso comercial o redistribución; revisa el [estado de licencia](LICENSE). No se incluye servicio administrado ni SLA.
+Las reglas del diseño y el ejemplo de tareas repetidas pasan 11 pruebas en GitHub Actions, en Linux y Windows. **Es un diseño: la aplicación y su infraestructura no están construidas.** El aislamiento entre empresas está descrito, pero no demostrado. [Registro de validación](VALIDATION.md)
 
-## Definir una revisión
+## Qué queda fuera
 
-[Contacta a Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) con el flujo de tu producto, modelo de tenants, arquitectura actual y decisiones que bloquean la implementación. Comparte esquemas representativos sin datos de clientes ni secretos.
+La programación de la aplicación, el código Terraform y el despliegue en AWS. Son un proyecto aparte.
+
+El piloto no garantiza ahorros ni el cumplimiento de una norma, y no incluye soporte continuo ni un acuerdo de nivel de servicio (SLA). Los cargos de AWS y de otros proveedores son del dueño de la cuenta. El uso comercial del código requiere un acuerdo aparte.
+
+## Siguiente paso
+
+[Contacta a Emanuel González Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) e indica quién usará el sistema, qué datos guardará y cuántas empresas esperas.

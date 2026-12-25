@@ -1,37 +1,46 @@
-# Serverless SaaS Architecture — commercial brief
+# AWS Serverless SaaS — proposed pilot
 
-[Español](COMMERCIAL-BRIEF.es.md) · [Technical documentation](README.md) · [Solution selector](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.md)
+[Español](COMMERCIAL-BRIEF.es.md) · [See the demonstration](README.md) · [Compare the AWS demonstrations](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.md)
 
-## When this is the right starting point
+For those who will build software used by several companies and want to settle the design before coding.
 
-A SaaS founder or engineering lead needs to agree tenant access, data ownership and asynchronous behavior before commissioning an implementation. The available deliverable is an architecture package: specifications, fourteen editable diagrams, five stack contracts, configuration examples and local validation tools.
+## What the pilot helps you decide
 
-The application, Terraform resources and product CLI are not implemented. A requirement for an application that can be deployed immediately needs a separate implementation engagement.
+**How is each company's data separated, and what must be built first?**
 
-## A focused architecture evaluation
+1. We choose one type of data and one background task.
+2. We define who can create, view, change and delete that data.
+3. We walk through the task: what happens if it fails, repeats or belongs to another company.
+4. We order the construction work in stages.
 
-Choose one business object and one background job. Supply the intended tenant model, membership roles, data lifecycle, expected workload and recovery requirements. Walk through who can create, read, modify and delete the object; then trace the job's publication, processing, retry and recovery path.
+## What you receive
 
-| Review activity | Evidence to produce in the engagement |
+| Deliverable | It is complete when |
 | --- | --- |
-| Map tenant roles and resource ownership | Access matrix, including denied cross-tenant cases |
-| Assign each resource to a stack owner | Dependency map and state ownership decisions |
-| Trace the background job | Event contract, idempotency rule and recovery responsibilities |
-| Run the architecture checks | Validation output and unresolved design questions |
-| Scope the build | Prioritized implementation backlog and runtime acceptance plan |
+| Permission table | It includes the cases that must be rejected between companies |
+| List of decisions | Each one has an owner or a date to settle it |
+| Construction plan | Each stage states how its completion will be checked |
 
-These are proposed evaluation deliverables to agree with the buyer, not customer-specific documents already present in the repository.
+These are proposed deliverables. Final scope, price and dates are agreed in writing before work starts.
 
-## Acceptance and handover
+## What I need from you
 
-The recorded package evidence covers 11 contract and replay tests, architecture validation and reproducible packaging. Start with the [quick start](QUICKSTART.md) and inspect the [validation report](VALIDATION.md).
+- A description of the product and who will use it.
+- The data it will store, without real examples.
+- How many companies you expect and their usage.
 
-An architecture engagement is complete when the buyer accepts the access matrix, ownership decisions, unresolved assumptions and implementation plan. Future software acceptance additionally needs executable authorization and isolation tests, deployment, load and recovery evidence. A valid design package alone does not establish those runtime properties.
+Do not send passwords, access keys or customer data. You keep control of your accounts and authorize every change.
 
-## Commercial scope
+## What is tested and what is not
 
-A proposal should name the reviewer, decision owners, selected scenario, review rounds and handover artifacts. Implementation, AWS service costs, licensing and operational support are separate items. Public access does not grant commercial use or redistribution rights; see [license status](LICENSE). No managed service or SLA is included.
+The design rules and the repeated-task example pass 11 tests in GitHub Actions on Linux and Windows. **It is a design: the application and its infrastructure are not built.** Isolation between companies is described but not proven. [Validation record](VALIDATION.md)
 
-## Discuss a scoped review
+## What is not included
 
-[Contact Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) with your product workflow, tenant model, current architecture and the decisions blocking implementation. Share representative schemas rather than customer records or secrets.
+Coding the application, the Terraform code and deployment to AWS. They are a separate project.
+
+The pilot does not guarantee savings or compliance with a standard, and it does not include ongoing support or a service-level agreement (SLA). Charges from AWS and other providers belong to the account owner. Commercial use of the code requires a separate agreement.
+
+## Next step
+
+[Contact Emanuel González Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) and include who will use the system, what data it will store and how many companies you expect.

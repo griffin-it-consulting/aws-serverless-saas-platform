@@ -130,7 +130,7 @@ The design proposes a web page delivered by CloudFront, sign-in with Cognito and
 
 ## Contact
 
-**Next step: a review of your SaaS design.** It can start with one type of data and one background job. The result can be a permissions table, a list of open decisions and a staged build plan. [Contact Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) and say who will use the system, what data it will store and how many companies you expect.
+**Next step: a review of your SaaS design.** It can start with one type of data and one background job. The result can be a permissions table, a list of open decisions and a staged build plan. [Contact Emanuel González Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) and say who will use the system, what data it will store and how many companies you expect.
 
 Scope, price and support are agreed separately. This repository does not include a managed service or a service-level agreement (SLA). The project is independent and is not affiliated with or endorsed by AWS.
 

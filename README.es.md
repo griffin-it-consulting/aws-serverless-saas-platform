@@ -130,7 +130,7 @@ El diseño propone una página web entregada por CloudFront, inicio de sesión c
 
 ## Contacto
 
-**Siguiente paso: una revisión del diseño de tu SaaS.** Puede empezar con un tipo de dato y una tarea en segundo plano. El resultado puede ser una tabla de permisos, una lista de decisiones pendientes y un plan de construcción por etapas. [Contacta a Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) e indica quién usará el sistema, qué datos guardará y cuántas empresas esperas.
+**Siguiente paso: una revisión del diseño de tu SaaS.** Puede empezar con un tipo de dato y una tarea en segundo plano. El resultado puede ser una tabla de permisos, una lista de decisiones pendientes y un plan de construcción por etapas. [Contacta a Emanuel González Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) e indica quién usará el sistema, qué datos guardará y cuántas empresas esperas.
 
 Alcance, precio y soporte se acuerdan por separado. Este repositorio no incluye un servicio gestionado ni un acuerdo de nivel de servicio (SLA). El proyecto es independiente y no está afiliado a AWS ni avalado por AWS.
 
