@@ -77,7 +77,7 @@
     "requirements-test.txt": "5ebaa3aa82165e97ebdc6c4c293595a80efa33a881ded5859202c7133acd61ec",
     "scripts/package.py": "0f0952bf01b711ebc4c0b41b3496d1c7ea878471e86e6b3013e4eca2fb1efc6b",
     "scripts/replay.py": "c1a5b81c1a0cee87002946e67e1f895a0da496c8c55ae8548157f539b2897618",
-    "scripts/validate.py": "628c0ff799e0af4f2242693f012782393ad1e3e1cd5708424d4e5865e7411934",
+    "scripts/validate.py": "176e8324636cdb401e63c40bee4019b3be8d3e8aebb8f055a8d7e9c3ab0035d5",
     "security/gitleaks.toml": "dfe17beb175539468da9fabbe3af3b98db1ca20cb2b4d1751a2ea266ea8c5591",
     "tests/test_contracts.py": "a53a19ab1a7befc68deb889913a5a1191eac9a4636020b79d84286c5d481bdf6",
     "tests/test_replay.py": "48736e59bbe754832e658cf9a27905cabb153e35c6d1a8289eb45c88c6d2b4d5",
