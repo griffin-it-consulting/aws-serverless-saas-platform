@@ -136,7 +136,7 @@ Alcance, precio y soporte se acuerdan por separado. Este repositorio no incluye 
 
 [Piloto propuesto](COMMERCIAL-BRIEF.es.md) · [Qué cubre](PRODUCT.md) · [Comparar las demostraciones AWS](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.es.md) · [Versión del diseño](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/releases/tag/architecture-v3)
 
-**Licencia.** Los términos están pendientes. Hoy no se concede uso comercial ni redistribución. [Estado de la licencia](LICENSE)
+**Licencia.** [Solo evaluación](LICENSE). Puedes leer el código y probarlo para evaluarlo. El uso comercial, el uso en producción y la redistribución requieren un acuerdo escrito con el autor. No es una licencia de código abierto.
 
 ## Autor
 
