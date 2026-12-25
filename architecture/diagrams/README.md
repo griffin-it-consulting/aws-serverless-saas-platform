@@ -1,6 +1,6 @@
 # Architecture diagrams
 
-All fourteen diagrams describe the approved target design. They are specifications, with implementation status tracked in [IMPLEMENTATION-STATUS.md](../../IMPLEMENTATION-STATUS.md). SVG is the visual source and Mermaid provides an editable graph representation. The JSON catalog records node, edge and design-note content.
+All fourteen diagrams describe a proposed design. They are specifications: [none of it is implemented yet](../../VALIDATION.md#not-implemented). SVG is the visual source and Mermaid provides an editable graph representation. The JSON catalog records node, edge and design-note content.
 
 ## High-Level AWS Architecture
 
@@ -114,4 +114,4 @@ Full installation flow is the target product contract. This architecture edition
 
 [Editable Mermaid](installation.mmd) · [SVG](installation.svg)
 
-Diagram styling uses a light canvas, white service cards and dark text to align with the Container Platform architecture series.
+Diagram styling uses a light canvas, white service cards and dark text.

@@ -3,34 +3,40 @@
 <rect width="1280" height="820" fill="#f0f6fa"/>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#426b83"/></marker></defs>
 <g font-family="Arial, Helvetica, sans-serif">
-<text x="56" y="62" fill="#10263c" font-size="30" font-weight="700">High-Level AWS Architecture</text>
-<text x="56" y="98" fill="#426b83" font-size="15">AWS ARCHITECTURE SERIES · 04/07 · PROPOSED V3 DESIGN</text>
-<path d="M540 190 L740 190" stroke="#426b83" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
-<path d="M960 235 L320 305" stroke="#426b83" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
-<path d="M960 235 L960 305" stroke="#426b83" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
-<path d="M960 395 L320 465" stroke="#426b83" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
-<path d="M540 510 L740 510" stroke="#426b83" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
-<rect x="100" y="145" width="440" height="90" rx="12" fill="#ffffff" stroke="#adc3d3"/>
-<text x="120" y="180" fill="#426b83" font-size="14">01</text>
-<text x="120" y="210" fill="#10263c" font-size="20">Users and browser</text>
-<rect x="740" y="145" width="440" height="90" rx="12" fill="#ffffff" stroke="#adc3d3"/>
-<text x="760" y="180" fill="#426b83" font-size="14">02</text>
-<text x="760" y="210" fill="#10263c" font-size="20">CloudFront · global</text>
-<rect x="100" y="305" width="440" height="90" rx="12" fill="#ffffff" stroke="#adc3d3"/>
-<text x="120" y="340" fill="#426b83" font-size="14">03</text>
-<text x="120" y="370" fill="#10263c" font-size="20">Private S3 · regional</text>
-<rect x="740" y="305" width="440" height="90" rx="12" fill="#ffffff" stroke="#adc3d3"/>
-<text x="760" y="340" fill="#426b83" font-size="14">04</text>
-<text x="760" y="370" fill="#10263c" font-size="20">HTTP API · regional</text>
-<rect x="100" y="465" width="440" height="90" rx="12" fill="#ffffff" stroke="#adc3d3"/>
-<text x="120" y="500" fill="#426b83" font-size="14">05</text>
-<text x="120" y="530" fill="#10263c" font-size="20">Lambda + tenant authorization</text>
-<rect x="740" y="465" width="440" height="90" rx="12" fill="#ffffff" stroke="#adc3d3"/>
-<text x="760" y="500" fill="#426b83" font-size="14">06</text>
-<text x="760" y="530" fill="#10263c" font-size="20">DynamoDB · regional</text>
-<text x="56" y="600" fill="#385b73" font-size="16">01 → 02   HTTPS</text>
-<text x="56" y="625" fill="#385b73" font-size="16">02 → 03   OAC</text>
-<text x="56" y="650" fill="#385b73" font-size="16">02 → 04   /api/* · caching disabled</text>
-<text x="56" y="675" fill="#385b73" font-size="16">04 → 05   Verified JWT claims</text>
-<text x="56" y="700" fill="#385b73" font-size="16">05 → 06   Tenant-scoped operations</text>
-<text x="56" y="780" fill="#5c7486" font-size="14">Architecture specification · implementation and AWS integration verification pending</text></g></svg>
+<text x="60" y="62" fill="#10263c" font-size="30" font-weight="700">High-Level AWS Architecture</text>
+<text x="60" y="98" fill="#426b83" font-size="15">AWS SERVERLESS SAAS PLATFORM · PROPOSED DESIGN</text>
+<path d="M400 205H460" stroke="#426b83" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="430" y="190" fill="#385b73" font-size="15" text-anchor="middle">HTTPS</text>
+<path d="M800 205H860" stroke="#426b83" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="830" y="190" fill="#385b73" font-size="15" text-anchor="middle">OAC</text>
+<path d="M630 260V370" stroke="#426b83" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="645" y="320" fill="#385b73" font-size="15" text-anchor="start">/api/* · no cache</text>
+<path d="M800 425H860" stroke="#426b83" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="830" y="410" fill="#385b73" font-size="15" text-anchor="middle">JWT</text>
+<path d="M1030 480V590" stroke="#426b83" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="1045" y="540" fill="#385b73" font-size="15" text-anchor="start">Tenant-scoped operations</text>
+<rect x="60" y="150" width="340" height="110" rx="12" fill="#ffffff" stroke="#adc3d3"/>
+<text x="82" y="182" fill="#426b83" font-size="14">01</text>
+<text x="82" y="212" fill="#10263c" font-size="21" font-weight="700">Users and browser</text>
+<text x="82" y="238" fill="#385b73" font-size="16">React application</text>
+<rect x="460" y="150" width="340" height="110" rx="12" fill="#ffffff" stroke="#adc3d3"/>
+<text x="482" y="182" fill="#426b83" font-size="14">02</text>
+<text x="482" y="212" fill="#10263c" font-size="21" font-weight="700">CloudFront</text>
+<text x="482" y="238" fill="#385b73" font-size="16">Global edge</text>
+<rect x="860" y="150" width="340" height="110" rx="12" fill="#ffffff" stroke="#adc3d3"/>
+<text x="882" y="182" fill="#426b83" font-size="14">03</text>
+<text x="882" y="212" fill="#10263c" font-size="21" font-weight="700">Private S3</text>
+<text x="882" y="238" fill="#385b73" font-size="16">Static files</text>
+<rect x="460" y="370" width="340" height="110" rx="12" fill="#ffffff" stroke="#adc3d3"/>
+<text x="482" y="402" fill="#426b83" font-size="14">04</text>
+<text x="482" y="432" fill="#10263c" font-size="21" font-weight="700">HTTP API</text>
+<text x="482" y="458" fill="#385b73" font-size="16">API Gateway · regional</text>
+<rect x="860" y="370" width="340" height="110" rx="12" fill="#ffffff" stroke="#adc3d3"/>
+<text x="882" y="402" fill="#426b83" font-size="14">05</text>
+<text x="882" y="432" fill="#10263c" font-size="21" font-weight="700">Lambda</text>
+<text x="882" y="458" fill="#385b73" font-size="16">Tenant and role checks</text>
+<rect x="860" y="590" width="340" height="110" rx="12" fill="#ffffff" stroke="#adc3d3"/>
+<text x="882" y="622" fill="#426b83" font-size="14">06</text>
+<text x="882" y="652" fill="#10263c" font-size="21" font-weight="700">DynamoDB</text>
+<text x="882" y="678" fill="#385b73" font-size="16">Data separated by tenant</text>
+<text x="60" y="780" fill="#5c7486" font-size="14">Architecture specification · implementation and AWS integration verification pending</text></g></svg>

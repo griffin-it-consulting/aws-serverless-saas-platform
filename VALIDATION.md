@@ -1,6 +1,17 @@
 # Validation evidence
 
-Architecture edition · Windows · Python 3.10.11 · 2026-12-05
+## Hosted checks — 2026-12-25
+
+- [Checks](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/runs/51781880065) on Linux and Windows, Python 3.12: 11 contract and replay tests, the architecture validator (zero errors), the replay example and packaging passed.
+- [Security](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/runs/51781880163): Gitleaks, actionlint, Ruff and pip-audit reported no findings. Gitleaks used to mistake two file hashes in `manifest.json` for keys; [its configuration](security/gitleaks.toml) now accepts only values that are exactly a SHA-256 in that file.
+
+## Hosted checks — 2026-12-24
+
+[GitHub Actions run](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/runs/51613915937) on Linux and Windows, Python 3.12: 11 contract and replay tests, the architecture validator (zero errors), the replay example and packaging passed.
+
+## Local checks — 2026-12-05
+
+Windows · Python 3.10.11
 
 | Check | Result | Scope |
 | --- | --- | --- |
@@ -15,6 +26,16 @@ Architecture edition · Windows · Python 3.10.11 · 2026-12-05
 
 Run `python scripts/validate.py` for architecture integrity. Install requirements-test.txt in a local virtual environment and run `python -m unittest discover -s tests -v` for contract tests. Run `python scripts/package.py` for deterministic packaging. The final archive digest is stored in dist/checksums.sha256.
 
-These checks validate architecture artifacts and schemas. They do not exercise runtime tenant authorization. Terraform format/init/validate/mock tests, application tests, frontend build, security scanners, Linux-native installation and live AWS integration remain unexecuted. The complete commercial product is pending implementation.
+These checks validate architecture artifacts and schemas. They do not exercise runtime tenant authorization. Terraform format/init/validate/mock tests, application tests, frontend build, infrastructure scans and live AWS integration remain unexecuted.
 
 Package reproducibility covers the source archive under equivalent inputs. Full application build reproducibility, dependency hash locking and service behavior remain separate acceptance work.
+
+## Not implemented
+
+- The five Terraform stacks, their modules and their tests.
+- The React frontend and its Cognito sign-in.
+- The Python API, tenant authorization, DynamoDB adapters and background workers.
+- The local sandbox and the tests that must prove one tenant cannot read another tenant's data.
+- The product CLI, installers and deployment automation.
+- Application and infrastructure scans, a dependency inventory (SBOM) and verified regional prices.
+- Any deployment or test in AWS.

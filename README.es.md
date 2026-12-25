@@ -4,146 +4,141 @@
 
 # AWS Serverless SaaS Platform
 
-**Define los límites entre clientes y prueba los reintentos antes de construir la aplicación SaaS.**
+**Decide cómo separar los datos de cada empresa cliente, y qué hay que construir, antes de programar tu SaaS.**
 
 [![Estado de las pruebas](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/workflows/checks.yml)
 
-Serie de arquitectura AWS 04/07 &nbsp;·&nbsp; Edición de arquitectura V3 &nbsp;·&nbsp; Plataforma objetivo 1.0.0 &nbsp;·&nbsp; [English](README.md)
-
-[Arquitectura](#arquitectura) &nbsp;·&nbsp; [Inicio rápido](#inicio-rápido) &nbsp;·&nbsp; [Validación](#seguridad-y-validación) &nbsp;·&nbsp; [Consultas comerciales](#entrega-y-consultas-comerciales)
+[Pruébala](#pruébala) &nbsp;·&nbsp; [Arquitectura](#arquitectura) &nbsp;·&nbsp; [Alcance](#alcance) &nbsp;·&nbsp; [Contacto](#contacto) &nbsp;·&nbsp; [English](README.md)
 
 </div>
 
-Arquitectura SaaS serverless para APIs autenticadas, espacios de trabajo por tenant y procesamiento asíncrono en la cuenta AWS del comprador. Cinco contratos de stack separan infraestructura compartida, identidad, datos, servicios y entrega web.
+## El problema
 
-**Estado de entrega:** especificación, diagramas editables, contratos y herramientas de validación local. Los recursos Terraform, la aplicación y la CLI del producto permanecen pendientes. [Estado de implementación](IMPLEMENTATION-STATUS.md)
+Vas a construir un software que usarán varias empresas a la vez. Antes de pagar el desarrollo, alguien tiene que responder:
+
+- ¿Cómo se evita que una empresa vea los datos de otra?
+- ¿Quién puede crear, leer, cambiar o borrar cada cosa?
+- ¿Qué pasa si una tarea en segundo plano se ejecuta dos veces?
+- ¿Qué partes hay que construir y en qué orden?
+
+Encontrar estas dudas a mitad del desarrollo obliga a rehacer trabajo.
+
+## Qué entrega esta demostración
+
+Es el diseño de un software para varias empresas (SaaS) sobre servicios sin servidores de AWS, listo para revisar y discutir antes de programarlo.
+
+**Es un diseño, no una aplicación.** No incluye el software, ni el código Terraform para crearlo en AWS. Lo que sí funciona hoy son las validaciones del diseño y un ejemplo de tareas repetidas.
+
+| Pregunta | Qué puedes revisar |
+| --- | --- |
+| ¿Cómo se separan las empresas? | [Reglas de acceso](architecture/diagrams/authorization.svg) y [modelo de datos](docs/DATA-MODEL.md) por empresa |
+| ¿Qué podría salir mal? | Un [modelo de amenazas](architecture/threat-model/README.md) |
+| ¿Y si una tarea se repite? | Un ejemplo que detecta la repetición y rechaza la tarea de otra empresa |
+| ¿Qué hay que construir? | [Cinco partes](docs/STACK-CONTRACTS.md) con sus límites y dependencias |
+| ¿Cuánto costará? | Una [guía para calcularlo](COST-ESTIMATION.md) en tres escenarios de uso, todavía sin precios |
+
+## Pruébala
+
+Todo esto se ejecuta en tu computador. Necesitas Git y Python 3.10 o posterior. No hace falta una cuenta de AWS y no se crea nada en AWS.
+
+**Windows (PowerShell)**
+
+```powershell
+git clone https://github.com/griffin-it-consulting/aws-serverless-saas-platform.git
+cd aws-serverless-saas-platform
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-test.txt
+.\.venv\Scripts\python.exe scripts/replay.py
+.\.venv\Scripts\python.exe scripts/validate.py
+```
+
+**Linux (Bash)**
+
+```bash
+git clone https://github.com/griffin-it-consulting/aws-serverless-saas-platform.git
+cd aws-serverless-saas-platform
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-test.txt
+.venv/bin/python scripts/replay.py
+.venv/bin/python scripts/validate.py
+```
+
+El primer ejemplo envía la misma tarea ficticia en cuatro situaciones:
+
+| Situación | Respuesta |
+| --- | --- |
+| Llega por primera vez | `eligible` (se puede procesar) |
+| Llega otra vez | `duplicate` (repetida) |
+| Pertenece a otra empresa | `owner_mismatch` (rechazada) |
+| La empresa está inactiva | `inactive_tenant` (rechazada) |
+
+El ejemplo trabaja en memoria. Un sistema real necesita guardar este control de forma duradera. `validate.py` comprueba los archivos y diagramas del diseño.
+
+[Pruebas y paquete](QUICKSTART.md)
 
 ## Arquitectura
 
-![Arquitectura AWS con frontend privado, API autenticada y datos por tenant](architecture/diagrams/high-level.png)
+![Diseño propuesto: usuarios, CloudFront, almacenamiento privado, API, autorización y base de datos](architecture/diagrams/high-level.png)
 
-El diseño propone CloudFront con S3 privado mediante OAC y enrutamiento de API a API Gateway. Cognito emite tokens mediante un flujo separado. Los handlers Lambda deberán verificar membresía, rol y propiedad antes de acceder a DynamoDB. Los perfiles con eventos incorporan EventBridge, SQS, workers y colas de errores.
+El diseño propone una página web entregada por CloudFront, inicio de sesión con Cognito y una API con funciones Lambda. Cada operación debe comprobar la empresa, el rol y el propietario del dato antes de llegar a DynamoDB.
 
-[14 diagramas editables](architecture/diagrams/README.md) · [Decisiones](ARCHITECTURE-DECISIONS.md) · [Modelo de amenazas](architecture/threat-model/README.md)
-
-## Inicio rápido
-
-Con Python 3.10 o posterior, desde la raíz del repositorio:
-
-**PowerShell**
-
-```powershell
-python .\scripts\validate.py
-python .\scripts\package.py
-```
-
-**Bash**
-
-```bash
-python3 scripts/validate.py
-python3 scripts/package.py
-```
-
-Los comandos validan archivos y generan el ZIP de arquitectura con manifiesto y checksum. No despliegan infraestructura. Ambos se ejecutan en Linux y Windows en cada comprobación.
-
-[Inicio rápido y pruebas de contratos](QUICKSTART.md) · [Compatibilidad](COMPATIBILITY.md) · [Diseño de despliegue futuro](docs/DEPLOYMENT.md)
-
-## Valor para el negocio
-
-Para fundadores SaaS, responsables de ingeniería y consultores que definen el producto antes de implementarlo. La entrega permite revisar límites de acceso, propiedad de datos y comportamiento asíncrono como parte del alcance de construcción.
-
-| Necesidad | Mecanismo incluido | Utilidad para el equipo |
-| --- | --- | --- |
-| Definir acceso por tenant | Contratos de membresía, autorización y datos | Acordar reglas que el código y sus pruebas deberán cumplir. |
-| Separar responsabilidades | Cinco contratos de stack y decisiones documentadas | Identificar dependencias, estados y responsables. |
-| Diseñar procesamiento y recuperación | Especificaciones de outbox, colas e idempotencia | Preparar la implementación de workers y su aceptación operativa. |
-
-**Resultado de una evaluación:** un escenario de tenant trazado desde identidad hasta datos y trabajos asíncronos, una lista de decisiones pendientes y criterios para contratar la implementación. Esta edición entrega el diseño; no contiene aplicación SaaS ni recursos Terraform desplegables.
-
-[Ficha comercial y evaluación](COMMERCIAL-BRIEF.es.md) · [Elegir otra solución](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.es.md)
-
-### ¿Qué ocurre si un trabajo llega dos veces?
-
-El ejemplo devuelve `eligible` en la primera entrega y `duplicate` al repetirla. Si el cliente no coincide, devuelve `owner_mismatch`. El ejercicio compara un evento sintético con los datos del trabajo en memoria. En producción aún se necesita procesamiento atómico y persistente.
-
-**Prueba local** · Python 3.10+ con [requirements-test.txt](requirements-test.txt) · [Código](scripts/replay.py) · [Pruebas](tests/test_replay.py)
-
-```sh
-python scripts/replay.py
-```
-
-## Capacidades especificadas y perfiles
-
-- Entrega privada, HTTPS, cabeceras de seguridad y caché autenticada desactivada.
-- Cognito Authorization Code con PKCE, tokens verificados y membresías controladas por el backend.
-- Claves DynamoDB por tenant, consultas acotadas, paginación validada y versiones optimistas.
-- Outbox transaccional, rutas de eventos, procesamiento idempotente y recuperación separada de fallos.
-- Roles Lambda independientes, versiones, alias, concurrencia, telemetría y contratos de despliegue.
-
-La aplicación objetivo usa React/TypeScript/Vite y handlers Python. El diseño incluye inicio de sesión, selección de tenant, CRUD, administración de membresías y estado de trabajos. Son responsabilidades de implementación, no funcionalidades ejecutables de esta entrega.
-
-| Perfil | Alcance definido | Uso previsto |
-| --- | --- | --- |
-| Starter | API autenticada, CRUD por tenant y frontend privado | Aplicación SaaS inicial. |
-| Professional | Eventos, colas, workers y operación ampliada | Procesos asíncronos. |
-| Enterprise | Núcleo compartido y gobierno por entorno | Varios entornos controlados. |
-
-Los ejemplos parten en Development Mode con autorización y aislamiento requeridos. WAF y recuperación a un punto en el tiempo están desactivados por defecto. Dominios propios y claves KMS requieren selección explícita. La integración con otros proyectos está definida mediante contratos de propiedad.
-
-[Configuración](docs/CONFIGURATION.md) · [Perfiles](docs/PROFILES.md) · [Datos](docs/DATA-MODEL.md) · [Stacks](docs/STACK-CONTRACTS.md) · [Costos](COST-ESTIMATION.md)
-
-## Seguridad y validación
-
-**En cada cambio:** GitHub Actions ejecuta 11 pruebas de contratos y reintentos, el validador de arquitectura y el empaquetado en Linux y Windows. [Ver los resultados](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/workflows/checks.yml)
-
-La arquitectura requiere identidad verificada, membresías canónicas y acceso por tenant en cada operación. Distingue administración de plataforma y de tenant. El origen API conserva autenticación y límites propios; la cobertura del WAF opcional se documenta explícitamente.
-
-El registro local incluye **ocho pruebas de contratos aprobadas**, repetidas tras extraer el paquete en un entorno virtual nuevo, y **cero errores** de validación de arquitectura. El manifiesto coincidió con los hashes y dos ZIP equivalentes produjeron el mismo SHA-256.
-
-Estos resultados validan documentos y esquemas. Quedan pendientes aislamiento real de aplicación, Terraform, escáneres, carga, recuperación e integración AWS. El modelo de costos contiene escenarios y metodología; precios regionales y estimaciones numéricas necesitan verificación.
-
-[Validación](VALIDATION.md) · [Informe de ingeniería](FINAL-ENGINEERING-REPORT.md) · [Seguridad](SECURITY.md) · [Operación](docs/OPERATIONS.md) · [AWS Well-Architected](docs/WELL-ARCHITECTED.md)
-
-## Mapa del repositorio
+[14 diagramas editables](architecture/diagrams/README.md) · [Decisiones de diseño](ARCHITECTURE-DECISIONS.md) · [Guía de arquitectura](docs/GUIA-ARQUITECTURA.es.md)
 
 <details>
-<summary><b>Ver las carpetas</b></summary>
+<summary><b>Detalles técnicos</b></summary>
 
-| Ruta | Contenido |
+- **Acceso.** Cognito con PKCE, tokens verificados y membresías guardadas en el servidor.
+- **Datos.** Claves de DynamoDB por empresa, consultas acotadas y control de versiones.
+- **Tareas.** Outbox transaccional, EventBridge, SQS y colas de errores separadas.
+- **Aplicación prevista.** React, TypeScript y Python en Lambda.
+- **Perfiles.** `starter` cubre la aplicación básica. `professional` agrega eventos y colas. `enterprise` agrega control por entorno. Son configuraciones del diseño: todavía no crean recursos.
+
+[Especificación](architecture/ARCHITECTURE.md) · [Configuración](docs/CONFIGURATION.md) · [Operación](docs/OPERATIONS.md) · [AWS Well-Architected](docs/WELL-ARCHITECTED.md)
+
+| Carpeta | Contenido |
 | --- | --- |
-| [architecture](architecture/) | Especificación, diagramas y amenazas |
-| [config](config/) / [profiles](profiles/) | Esquema y contratos de configuración |
-| [contracts](contracts/) | Esquema versionado de eventos |
-| [docs](docs/) | Datos, stacks y operación prevista |
-| [scripts](scripts/) / [tests](tests/) | Validación, empaquetado y contratos |
+| [architecture](architecture/) | Especificación, diagramas y modelo de amenazas |
+| [contracts](contracts/) / [config](config/) | Formato de eventos y de configuración |
+| [docs](docs/) | Datos, partes, operación y despliegue futuro |
+| [scripts](scripts/) / [tests](tests/) | Validación, ejemplo y pruebas |
 
 </details>
 
-## Entrega y consultas comerciales
+## Alcance
 
-[Descargar Architecture V3](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/releases/tag/architecture-v3) · [Estado de entrega](IMPLEMENTATION-STATUS.md) · [Alcance comercial](PRODUCT.md) · [Licencia](LICENSE)
+**Esto es una demostración con datos ficticios.** Las empresas, tareas y configuraciones son ejemplos. No provienen de un cliente y este repositorio no presenta resultados de clientes.
 
-Para definir un proyecto, [contacta a Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) e indica el uso previsto, tu entorno actual y los criterios de aceptación. Licencia, implementación, precio y soporte se acuerdan por separado. El repositorio no incluye un servicio gestionado ni un SLA.
+**Qué se validó.** El 25 de diciembre de 2026, GitHub Actions aprobó [11 pruebas de contratos y repetición, la validación del diseño y el empaquetado](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/runs/51781880065), en Linux y Windows. El [análisis de seguridad](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/runs/51781880163) no encontró secretos ni vulnerabilidades en las dependencias. Las mismas comprobaciones se ejecutan en cada cambio.
 
-<details>
-<summary><b>Qué incluye y qué falta acordar</b></summary>
+**Qué falta construir**
 
-Architecture V3 es un paquete de arquitectura y planificación. Puede sustentar una revisión de diseño o una futura implementación con licencia y alcance acordados.
+- La página web, la API, las tareas en segundo plano y la base de datos.
+- El código Terraform y los instaladores.
+- Las pruebas que demuestren que una empresa no puede leer datos de otra.
 
-| Incluido | Implementación adicional |
-| --- | --- |
-| Especificación, 14 diagramas y decisiones | Recursos Terraform y automatización de despliegue |
-| Contratos de identidad, tenants, datos y eventos | Frontend, API, workers y CLI |
-| Esquemas, perfiles y ocho pruebas de contratos | Autorización real, aislamiento, carga y recuperación |
-| Diseño operativo, metodología de costos y ZIP | AWS, estimaciones verificadas y aceptación de producción |
+**Qué no se ha desplegado ni probado en AWS.** Nada de este diseño se ha creado en una cuenta de AWS. El aislamiento entre empresas, la carga y la recuperación están descritos, pero no demostrados.
 
-**Ruta de evaluación:** revisar tenants y stacks → validar el paquete → acordar requisitos de aplicación → definir hitos de implementación y pruebas de aceptación.
+**Otros límites**
 
-El ZIP incluye manifiesto SHA-256 y checksum externo. Cada release conserva su versión fija. La versión objetivo 1.0.0 corresponde a la plataforma prevista, todavía no completada. Los derechos de uso y redistribución requieren licencia aprobada por el propietario.
+- Las empresas compartirían infraestructura y límites de servicio. Una con mucho uso puede afectar a las demás, y eso requiere pruebas de carga.
+- El firewall web (WAF) y la recuperación de la base de datos a un momento anterior vienen desactivados en los perfiles.
+- El análisis automático revisa solo los archivos del diseño. No puede demostrar la seguridad de una aplicación que aún no existe.
 
-</details>
+**Costos y seguridad.** Ejecutar los ejemplos no genera cargos de AWS. Construir y operar el sistema sí los generaría, y aún no hay una estimación en dólares. Una alerta de presupuesto avisa, pero no detiene el gasto. [Seguridad](SECURITY.md)
 
-## Autor y credenciales
+[Registro completo de validación](VALIDATION.md)
+
+## Contacto
+
+**Siguiente paso: una revisión del diseño de tu SaaS.** Puede empezar con un tipo de dato y una tarea en segundo plano. El resultado puede ser una tabla de permisos, una lista de decisiones pendientes y un plan de construcción por etapas. [Contacta a Emanuel González Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) e indica quién usará el sistema, qué datos guardará y cuántas empresas esperas.
+
+Alcance, precio y soporte se acuerdan por separado. Este repositorio no incluye un servicio gestionado ni un acuerdo de nivel de servicio (SLA). El proyecto es independiente y no está afiliado a AWS ni avalado por AWS.
+
+[Piloto propuesto](COMMERCIAL-BRIEF.es.md) · [Qué cubre](PRODUCT.md) · [Comparar las demostraciones AWS](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.es.md) · [Versión del diseño](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/releases/tag/architecture-v3)
+
+**Licencia.** [Solo evaluación](LICENSE). Puedes leer el código y probarlo para evaluarlo. El uso comercial, el uso en producción y la redistribución requieren un acuerdo escrito con el autor. No es una licencia de código abierto.
+
+## Autor
 
 **Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
 
@@ -151,6 +146,6 @@ El ZIP incluye manifiesto SHA-256 y checksum externo. Cada release conserva su v
 
 <div align="center">
 
-← [03 Container Platform](https://github.com/griffin-it-consulting/aws-container-platform/blob/main/README.es.md) &nbsp;·&nbsp; [Toda la serie](https://github.com/griffin-it-consulting#serie-de-arquitectura-aws) &nbsp;·&nbsp; [05 Cloud Security & CSPM](https://github.com/griffin-it-consulting/aws-cloud-security-platform/blob/main/README.es.md) →
+Más demostraciones: [Container Platform](https://github.com/griffin-it-consulting/aws-container-platform/blob/main/README.es.md) &nbsp;·&nbsp; [Business Automation](https://github.com/griffin-it-consulting/aws-ai-business-automation/blob/main/README.es.md) &nbsp;·&nbsp; [Ver todas](https://github.com/griffin-it-consulting)
 
 </div>
