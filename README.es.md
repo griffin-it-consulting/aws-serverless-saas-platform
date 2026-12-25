@@ -108,7 +108,7 @@ El diseño propone una página web entregada por CloudFront, inicio de sesión c
 
 **Esto es una demostración con datos ficticios.** Las empresas, tareas y configuraciones son ejemplos. No provienen de un cliente y este repositorio no presenta resultados de clientes.
 
-**Qué se validó.** El [24 de diciembre de 2026](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/runs/51613915937), GitHub Actions aprobó 11 pruebas de contratos y repetición, la validación del diseño y el empaquetado, en Linux y Windows. Las mismas comprobaciones se ejecutan en cada cambio.
+**Qué se validó.** El 25 de diciembre de 2026, GitHub Actions aprobó [11 pruebas de contratos y repetición, la validación del diseño y el empaquetado](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/runs/51781880065), en Linux y Windows. El [análisis de seguridad](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/runs/51781880163) no encontró secretos ni vulnerabilidades en las dependencias. Las mismas comprobaciones se ejecutan en cada cambio.
 
 **Qué falta construir**
 
@@ -122,7 +122,7 @@ El diseño propone una página web entregada por CloudFront, inicio de sesión c
 
 - Las empresas compartirían infraestructura y límites de servicio. Una con mucho uso puede afectar a las demás, y eso requiere pruebas de carga.
 - El firewall web (WAF) y la recuperación de la base de datos a un momento anterior vienen desactivados en los perfiles.
-- Las comprobaciones automáticas no incluyen analizadores de seguridad.
+- El análisis automático revisa solo los archivos del diseño. No puede demostrar la seguridad de una aplicación que aún no existe.
 
 **Costos y seguridad.** Ejecutar los ejemplos no genera cargos de AWS. Construir y operar el sistema sí los generaría, y aún no hay una estimación en dólares. Una alerta de presupuesto avisa, pero no detiene el gasto. [Seguridad](SECURITY.md)
 

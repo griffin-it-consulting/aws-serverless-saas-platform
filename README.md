@@ -108,7 +108,7 @@ The design proposes a web page delivered by CloudFront, sign-in with Cognito and
 
 **This is a demonstration with fictitious data.** The companies, jobs and configurations are examples. They do not come from a client, and this repository reports no client results.
 
-**What was checked.** On [24 December 2026](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/runs/51613915937), GitHub Actions passed 11 contract and repetition tests, the design validation and packaging, on Linux and Windows. The same checks run on every change.
+**What was checked.** On 25 December 2026, GitHub Actions passed [11 contract and repetition tests, the design validation and packaging](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/runs/51781880065), on Linux and Windows. The [security scan](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/runs/51781880163) found no secrets and no vulnerabilities in the dependencies. The same checks run on every change.
 
 **What still has to be built**
 
@@ -122,7 +122,7 @@ The design proposes a web page delivered by CloudFront, sign-in with Cognito and
 
 - Companies would share infrastructure and service quotas. One with heavy use can affect the others, and that needs load testing.
 - The web application firewall (WAF) and point-in-time database recovery are off in the profiles.
-- The automated checks do not include security scanners.
+- The automated scan covers only the design files. It cannot prove the security of an application that does not exist yet.
 
 **Costs and safety.** Running the examples creates no AWS charges. Building and operating the system would, and there is no estimate in dollars yet. A budget alert warns but does not stop spending. [Security](SECURITY.md)
 
