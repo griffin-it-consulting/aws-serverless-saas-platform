@@ -47,6 +47,10 @@ It is the design of software for several companies (SaaS) on AWS serverless serv
 
 [Full-size screenshot](assets/local-test/01-tareas-repetidas-y-validacion.png) · [Validation record](VALIDATION.md#local-run-with-screenshots--2026-12-26)
 
+**GitHub Actions** · [Event contract and four simulator outcomes on Ubuntu and Windows](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/runs/51962236080) · [1c18078](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/commit/1c18078c4eb4ab66089a02fe5c60df022f4d7485)
+
+**12 tests passed on each operating system.** The simulator evaluated four cases in memory. No AWS application was deployed.
+
 <details>
 <summary><b>Results and supporting screenshots (1)</b></summary>
 
@@ -57,7 +61,7 @@ It is the design of software for several companies (SaaS) on AWS serverless serv
 | The task belongs to another company | Rejected (`owner_mismatch`) |
 | The company is inactive | Rejected (`inactive_tenant`) |
 | Design files | 82 checked, 14 diagrams, no errors |
-| Automated tests | 11 passed |
+| Automated tests in the original screenshot | 11 passed |
 
 Local test with synthetic data. See [Try it](#try-it) for the commands.
 
@@ -106,11 +110,17 @@ The example works in memory. A real system must store this control durably. `val
 
 ## Architecture
 
-![Proposed design: users, CloudFront, private storage, API, authorization and database](architecture/diagrams/high-level.png)
+![Local test · event contract. JSON event → Python → In-memory state. Proposed AWS design · not deployed. API Gateway → AWS Lambda → DynamoDB.](assets/architecture-en.svg)
+
+**What happens after a restart?** The example detects duplicates in a single process. A restart clears its history. Isolation in AWS requires an implementation with persistent state.
+
+**Next validation.** Replay the event across a restart and check for one durable transition. Independently verify that a different tenant cannot read the record.
+
+[Architecture view](assets/architecture-en.svg) · [Simulator](scripts/replay.py) · [Console test](tests/test_replay_console.py) · [Related screenshot](assets/local-test/02-pruebas.png)
 
 The design proposes a web page delivered by CloudFront, sign-in with Cognito and an API built on Lambda functions. Every operation must check the company, the role and the owner of the data before reaching DynamoDB.
 
-[14 editable diagrams](architecture/diagrams/README.md) · [Design decisions](ARCHITECTURE-DECISIONS.md) · [Specification](architecture/ARCHITECTURE.md)
+[14 editable diagrams](architecture/diagrams/README.md) · [Design decisions](ARCHITECTURE-DECISIONS.md) · [Specification](architecture/ARCHITECTURE.md) · [Overview](architecture/diagrams/high-level.png)
 
 <details>
 <summary><b>Technical details</b></summary>

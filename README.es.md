@@ -47,6 +47,10 @@ Es el diseño de un software para varias empresas (SaaS) sobre servicios sin ser
 
 [Ampliar captura](assets/local-test/01-tareas-repetidas-y-validacion.png) · [Registro de validación](VALIDATION.md#local-run-with-screenshots--2026-12-26)
 
+**GitHub Actions** · [Contrato de eventos y cuatro respuestas del simulador en Ubuntu y Windows](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/runs/51962236080) · [1c18078](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/commit/1c18078c4eb4ab66089a02fe5c60df022f4d7485)
+
+**12 pruebas superadas por sistema operativo.** El simulador evaluó cuatro casos en memoria. No se desplegó la aplicación en AWS.
+
 <details>
 <summary><b>Resultados y capturas adicionales (1)</b></summary>
 
@@ -57,7 +61,7 @@ Es el diseño de un software para varias empresas (SaaS) sobre servicios sin ser
 | La tarea pertenece a otra empresa | Rechazada (`owner_mismatch`) |
 | La empresa está inactiva | Rechazada (`inactive_tenant`) |
 | Archivos del diseño | 82 revisados, 14 diagramas, sin errores |
-| Pruebas automáticas | 11 aprobadas |
+| Pruebas automáticas de la captura original | 11 aprobadas |
 
 Prueba local con datos ficticios. Los comandos para repetirla figuran en [Pruébala](#pruébala).
 
@@ -106,11 +110,17 @@ El ejemplo trabaja en memoria. Un sistema real necesita guardar este control de 
 
 ## Arquitectura
 
-![Diseño propuesto: usuarios, CloudFront, almacenamiento privado, API, autorización y base de datos](architecture/diagrams/high-level.png)
+![Prueba local · contrato de eventos. Evento JSON → Python → Memoria local. Diseño AWS propuesto · sin desplegar. API Gateway → AWS Lambda → DynamoDB.](assets/architecture-es.svg)
+
+**¿Qué ocurre tras reiniciar el proceso?** El ejemplo detecta duplicados dentro del proceso. Al reiniciarlo se pierde el historial. El aislamiento en AWS requiere una implementación con estado persistente.
+
+**Próxima validación.** Repetir el evento tras un reinicio y comprobar una sola transición persistente. Verificar por separado que otra empresa no pueda leer el registro.
+
+[Vista de arquitectura](assets/architecture-es.svg) · [Simulador](scripts/replay.py) · [Prueba de consola](tests/test_replay_console.py) · [Ver captura relacionada](assets/local-test/02-pruebas.png)
 
 El diseño propone una página web entregada por CloudFront, inicio de sesión con Cognito y una API con funciones Lambda. Cada operación debe comprobar la empresa, el rol y el propietario del dato antes de llegar a DynamoDB.
 
-[14 diagramas editables](architecture/diagrams/README.md) · [Decisiones de diseño](ARCHITECTURE-DECISIONS.md) · [Guía de arquitectura](docs/GUIA-ARQUITECTURA.es.md)
+[14 diagramas editables](architecture/diagrams/README.md) · [Decisiones de diseño](ARCHITECTURE-DECISIONS.md) · [Guía de arquitectura](docs/GUIA-ARQUITECTURA.es.md) · [Vista general](architecture/diagrams/high-level.png)
 
 <details>
 <summary><b>Detalles técnicos</b></summary>
