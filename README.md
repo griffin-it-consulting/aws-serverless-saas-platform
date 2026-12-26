@@ -187,5 +187,3 @@ Scope, price and support are agreed separately. This repository does not include
 More demonstrations: [Container Platform](https://github.com/griffin-it-consulting/aws-container-platform) &nbsp;·&nbsp; [Business Automation](https://github.com/griffin-it-consulting/aws-ai-business-automation) &nbsp;·&nbsp; [View all](https://github.com/griffin-it-consulting)
 
 </div>
-
-<!-- Last reviewed: December 2026 -->
