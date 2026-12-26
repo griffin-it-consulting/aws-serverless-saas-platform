@@ -104,6 +104,34 @@ El diseño propone una página web entregada por CloudFront, inicio de sesión c
 
 </details>
 
+## Probada en local
+
+El 26 de diciembre de 2026 la versión publicada se descargó y se ejecutó en un computador con Windows, con datos ficticios.
+
+| Qué se probó | Resultado |
+| --- | --- |
+| Una tarea llega por primera vez | Aceptada (`eligible`) |
+| La misma tarea llega otra vez | Detectada como repetida (`duplicate`) |
+| La tarea pertenece a otra empresa | Rechazada (`owner_mismatch`) |
+| La empresa está inactiva | Rechazada (`inactive_tenant`) |
+| Archivos del diseño | 82 revisados, 14 diagramas, sin errores |
+| Pruebas automáticas | 11 aprobadas |
+
+**Esto no es evidencia de AWS.** La aplicación y su infraestructura no están construidas, así que todavía no hay nada que desplegar.
+
+![Ejemplo de tareas repetidas y validación del diseño](assets/local-test/01-tareas-repetidas-y-validacion.png)
+
+<div align="center"><sub>Ejemplo de tareas repetidas y validación del diseño</sub></div>
+
+<details>
+<summary><b>Más pantallazos (1)</b></summary>
+
+![Las 11 pruebas](assets/local-test/02-pruebas.png)
+
+<div align="center"><sub>Las 11 pruebas</sub></div>
+
+</details>
+
 ## Alcance
 
 **Esto es una demostración con datos ficticios.** Las empresas, tareas y configuraciones son ejemplos. No provienen de un cliente y este repositorio no presenta resultados de clientes.
