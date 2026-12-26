@@ -83,6 +83,7 @@
     "security/gitleaks.toml": "dfe17beb175539468da9fabbe3af3b98db1ca20cb2b4d1751a2ea266ea8c5591",
     "tests/test_contracts.py": "a53a19ab1a7befc68deb889913a5a1191eac9a4636020b79d84286c5d481bdf6",
     "tests/test_replay.py": "48736e59bbe754832e658cf9a27905cabb153e35c6d1a8289eb45c88c6d2b4d5",
+    "tests/test_replay_console.py": "a4a9eb60aa657aaa36e1faae1d5205b1a413f05a9205ab704c41ddec236a455c",
     "versions.lock": "5902f060dc02a5c239bf9222e855f14f628eb7f0af370f7dcf52e7c7cf694b9f"
   },
   "product": "aws-serverless-saas-platform"
