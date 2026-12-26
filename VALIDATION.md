@@ -1,5 +1,18 @@
 # Validation evidence
 
+## Local run with screenshots — 2026-12-26
+
+Commit `5dc27fd` was cloned from GitHub and run on Windows with Python 3.10.11 and fictitious data. This is not evidence of AWS. The application and its infrastructure have not been built, so there is nothing to deploy yet. [Screenshots](README.md#tested-locally)
+
+| What was tested | Result |
+| --- | --- |
+| A task arrives for the first time | Accepted (`eligible`) |
+| The same task arrives again | Detected as repeated (`duplicate`) |
+| The task belongs to another company | Rejected (`owner_mismatch`) |
+| The company is inactive | Rejected (`inactive_tenant`) |
+| Design files | 82 checked, 14 diagrams, no errors |
+| Automated tests | 11 passed |
+
 ## Hosted checks — 2026-12-25
 
 - [Checks](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/runs/51781880065) on Linux and Windows, Python 3.12: 11 contract and replay tests, the architecture validator (zero errors), the replay example and packaging passed.

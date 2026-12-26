@@ -104,6 +104,34 @@ The design proposes a web page delivered by CloudFront, sign-in with Cognito and
 
 </details>
 
+## Tested locally
+
+On 26 December 2026 the published version was downloaded and run on a Windows computer, with fictitious data.
+
+| What was tested | Result |
+| --- | --- |
+| A task arrives for the first time | Accepted (`eligible`) |
+| The same task arrives again | Detected as repeated (`duplicate`) |
+| The task belongs to another company | Rejected (`owner_mismatch`) |
+| The company is inactive | Rejected (`inactive_tenant`) |
+| Design files | 82 checked, 14 diagrams, no errors |
+| Automated tests | 11 passed |
+
+**This is not evidence of AWS.** The application and its infrastructure have not been built, so there is nothing to deploy yet.
+
+![Repeated task example and design validation](assets/local-test/01-tareas-repetidas-y-validacion.png)
+
+<div align="center"><sub>Repeated task example and design validation</sub></div>
+
+<details>
+<summary><b>More screenshots (1)</b></summary>
+
+![The 11 tests](assets/local-test/02-pruebas.png)
+
+<div align="center"><sub>The 11 tests</sub></div>
+
+</details>
+
 ## Scope
 
 **This is a demonstration with fictitious data.** The companies, jobs and configurations are examples. They do not come from a client, and this repository reports no client results.
