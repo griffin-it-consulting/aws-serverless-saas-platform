@@ -8,7 +8,7 @@
 
 [![Check status](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/workflows/checks.yml)
 
-[Try it](#try-it) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [Scope](#scope) &nbsp;·&nbsp; [Contact](#contact) &nbsp;·&nbsp; [Español](README.es.md)
+[Test evidence](#tested-locally) &nbsp;·&nbsp; [Try it](#try-it) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [Scope](#scope) &nbsp;·&nbsp; [Contact](#contact) &nbsp;·&nbsp; [Español](README.es.md)
 
 </div>
 
@@ -36,6 +36,34 @@ It is the design of software for several companies (SaaS) on AWS serverless serv
 | What if a job is repeated? | An example that detects the repeat and rejects another company's job |
 | What has to be built? | [Five parts](docs/STACK-CONTRACTS.md) with their boundaries and dependencies |
 | What will it cost? | A [guide to calculating it](COST-ESTIMATION.md) for three usage scenarios, without prices yet |
+
+## Tested locally
+
+**The simulator caught the retry and rejected a job from another tenant.** The first request returned `eligible` and the retry returned `duplicate`. The other cases returned `owner_mismatch` and `inactive_tenant`. This Windows run checked design rules. Tenant isolation in AWS remains unimplemented and untested.
+
+26 Dec 2026 · Windows · Python 3.10.11 · Base revision [`5dc27fd`](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/commit/5dc27fd3a8248068d93cfc2044144a65c4bcb59e)
+
+![PowerShell shows four replay decisions and a validation run covering 82 files and 14 diagrams with zero errors.](assets/local-test/01-tareas-repetidas-y-validacion.png)
+
+[Full-size screenshot](assets/local-test/01-tareas-repetidas-y-validacion.png) · [Validation record](VALIDATION.md#local-run-with-screenshots--2026-12-26)
+
+<details>
+<summary><b>Results and supporting screenshots (1)</b></summary>
+
+| What was tested | Result |
+| --- | --- |
+| A task arrives for the first time | Accepted (`eligible`) |
+| The same task arrives again | Detected as repeated (`duplicate`) |
+| The task belongs to another company | Rejected (`owner_mismatch`) |
+| The company is inactive | Rejected (`inactive_tenant`) |
+| Design files | 82 checked, 14 diagrams, no errors |
+| Automated tests | 11 passed |
+
+Local test with synthetic data. See [Try it](#try-it) for the commands.
+
+- [Automated test results](assets/local-test/02-pruebas.png)
+
+</details>
 
 ## Try it
 
@@ -104,34 +132,6 @@ The design proposes a web page delivered by CloudFront, sign-in with Cognito and
 
 </details>
 
-## Tested locally
-
-On 26 December 2026 the published version was downloaded and run on a Windows computer, with fictitious data.
-
-| What was tested | Result |
-| --- | --- |
-| A task arrives for the first time | Accepted (`eligible`) |
-| The same task arrives again | Detected as repeated (`duplicate`) |
-| The task belongs to another company | Rejected (`owner_mismatch`) |
-| The company is inactive | Rejected (`inactive_tenant`) |
-| Design files | 82 checked, 14 diagrams, no errors |
-| Automated tests | 11 passed |
-
-**This is not evidence of AWS.** The application and its infrastructure have not been built, so there is nothing to deploy yet.
-
-![Repeated task example and design validation](assets/local-test/01-tareas-repetidas-y-validacion.png)
-
-<div align="center"><sub>Repeated task example and design validation</sub></div>
-
-<details>
-<summary><b>More screenshots (1)</b></summary>
-
-![The 11 tests](assets/local-test/02-pruebas.png)
-
-<div align="center"><sub>The 11 tests</sub></div>
-
-</details>
-
 ## Scope
 
 **This is a demonstration with fictitious data.** The companies, jobs and configurations are examples. They do not come from a client, and this repository reports no client results.
@@ -158,7 +158,7 @@ On 26 December 2026 the published version was downloaded and run on a Windows co
 
 ## Contact
 
-**Next step: a review of your SaaS design.** It can start with one type of data and one background job. The result can be a permissions table, a list of open decisions and a staged build plan. [Contact Emanuel González Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) and say who will use the system, what data it will store and how many companies you expect.
+**Next step: a review of your SaaS design.** It can start with one type of data and one background job. The result can be a permissions table, a list of open decisions and a staged build plan. [Contact Emanuel González Michea](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/) and say who will use the system, what data it will store and how many companies you expect.
 
 Scope, price and support are agreed separately. This repository does not include a managed service or a service-level agreement (SLA). The project is independent and is not affiliated with or endorsed by AWS.
 
@@ -168,7 +168,7 @@ Scope, price and support are agreed separately. This repository does not include
 
 ## Author
 
-**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
+**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/)
 
 <a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" height="40" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a> &nbsp; <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" height="40" alt="CompTIA Security+ ce" title="CompTIA Security+ ce"></a>
 

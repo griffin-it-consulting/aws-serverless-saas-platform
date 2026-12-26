@@ -8,7 +8,7 @@
 
 [![Estado de las pruebas](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/workflows/checks.yml)
 
-[Pruébala](#pruébala) &nbsp;·&nbsp; [Arquitectura](#arquitectura) &nbsp;·&nbsp; [Alcance](#alcance) &nbsp;·&nbsp; [Contacto](#contacto) &nbsp;·&nbsp; [English](README.md)
+[Evidencia](#probada-en-local) &nbsp;·&nbsp; [Pruébala](#pruébala) &nbsp;·&nbsp; [Arquitectura](#arquitectura) &nbsp;·&nbsp; [Alcance](#alcance) &nbsp;·&nbsp; [Contacto](#contacto) &nbsp;·&nbsp; [English](README.md)
 
 </div>
 
@@ -36,6 +36,34 @@ Es el diseño de un software para varias empresas (SaaS) sobre servicios sin ser
 | ¿Y si una tarea se repite? | Un ejemplo que detecta la repetición y rechaza la tarea de otra empresa |
 | ¿Qué hay que construir? | [Cinco partes](docs/STACK-CONTRACTS.md) con sus límites y dependencias |
 | ¿Cuánto costará? | Una [guía para calcularlo](COST-ESTIMATION.md) en tres escenarios de uso, todavía sin precios |
+
+## Probada en local
+
+**El simulador detectó el reintento y rechazó la tarea de otra empresa.** La primera solicitud obtuvo `eligible` y el reintento, `duplicate`. Los otros casos devolvieron `owner_mismatch` e `inactive_tenant`. La prueba validó reglas de diseño en Windows. El aislamiento entre clientes en AWS sigue pendiente de implementación y prueba.
+
+26 dic 2026 · Windows · Python 3.10.11 · Código base [`5dc27fd`](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/commit/5dc27fd3a8248068d93cfc2044144a65c4bcb59e)
+
+![PowerShell muestra cuatro decisiones del simulador y la validación de 82 archivos y 14 diagramas sin errores.](assets/local-test/01-tareas-repetidas-y-validacion.png)
+
+[Ampliar captura](assets/local-test/01-tareas-repetidas-y-validacion.png) · [Registro de validación](VALIDATION.md#local-run-with-screenshots--2026-12-26)
+
+<details>
+<summary><b>Resultados y capturas adicionales (1)</b></summary>
+
+| Qué se probó | Resultado |
+| --- | --- |
+| Una tarea llega por primera vez | Aceptada (`eligible`) |
+| La misma tarea llega otra vez | Detectada como repetida (`duplicate`) |
+| La tarea pertenece a otra empresa | Rechazada (`owner_mismatch`) |
+| La empresa está inactiva | Rechazada (`inactive_tenant`) |
+| Archivos del diseño | 82 revisados, 14 diagramas, sin errores |
+| Pruebas automáticas | 11 aprobadas |
+
+Prueba local con datos ficticios. Los comandos para repetirla figuran en [Pruébala](#pruébala).
+
+- [Resultados de las pruebas automáticas](assets/local-test/02-pruebas.png)
+
+</details>
 
 ## Pruébala
 
@@ -104,34 +132,6 @@ El diseño propone una página web entregada por CloudFront, inicio de sesión c
 
 </details>
 
-## Probada en local
-
-El 26 de diciembre de 2026 la versión publicada se descargó y se ejecutó en un computador con Windows, con datos ficticios.
-
-| Qué se probó | Resultado |
-| --- | --- |
-| Una tarea llega por primera vez | Aceptada (`eligible`) |
-| La misma tarea llega otra vez | Detectada como repetida (`duplicate`) |
-| La tarea pertenece a otra empresa | Rechazada (`owner_mismatch`) |
-| La empresa está inactiva | Rechazada (`inactive_tenant`) |
-| Archivos del diseño | 82 revisados, 14 diagramas, sin errores |
-| Pruebas automáticas | 11 aprobadas |
-
-**Esto no es evidencia de AWS.** La aplicación y su infraestructura no están construidas, así que todavía no hay nada que desplegar.
-
-![Ejemplo de tareas repetidas y validación del diseño](assets/local-test/01-tareas-repetidas-y-validacion.png)
-
-<div align="center"><sub>Ejemplo de tareas repetidas y validación del diseño</sub></div>
-
-<details>
-<summary><b>Más pantallazos (1)</b></summary>
-
-![Las 11 pruebas](assets/local-test/02-pruebas.png)
-
-<div align="center"><sub>Las 11 pruebas</sub></div>
-
-</details>
-
 ## Alcance
 
 **Esto es una demostración con datos ficticios.** Las empresas, tareas y configuraciones son ejemplos. No provienen de un cliente y este repositorio no presenta resultados de clientes.
@@ -158,7 +158,7 @@ El 26 de diciembre de 2026 la versión publicada se descargó y se ejecutó en u
 
 ## Contacto
 
-**Siguiente paso: una revisión del diseño de tu SaaS.** Puede empezar con un tipo de dato y una tarea en segundo plano. El resultado puede ser una tabla de permisos, una lista de decisiones pendientes y un plan de construcción por etapas. [Contacta a Emanuel González Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) e indica quién usará el sistema, qué datos guardará y cuántas empresas esperas.
+**Siguiente paso: una revisión del diseño de tu SaaS.** Puede empezar con un tipo de dato y una tarea en segundo plano. El resultado puede ser una tabla de permisos, una lista de decisiones pendientes y un plan de construcción por etapas. [Contacta a Emanuel González Michea](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/) e indica quién usará el sistema, qué datos guardará y cuántas empresas esperas.
 
 Alcance, precio y soporte se acuerdan por separado. Este repositorio no incluye un servicio gestionado ni un acuerdo de nivel de servicio (SLA). El proyecto es independiente y no está afiliado a AWS ni avalado por AWS.
 
@@ -168,7 +168,7 @@ Alcance, precio y soporte se acuerdan por separado. Este repositorio no incluye 
 
 ## Autor
 
-**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
+**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/)
 
 <a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" height="40" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a> &nbsp; <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" height="40" alt="CompTIA Security+ ce" title="CompTIA Security+ ce"></a>
 
