@@ -8,9 +8,46 @@
 
 [![Check status](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/workflows/checks.yml)
 
-[Test evidence](#tested-locally) &nbsp;·&nbsp; [Try it](#try-it) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [Scope](#scope) &nbsp;·&nbsp; [Contact](#contact) &nbsp;·&nbsp; [Español](README.es.md)
+[Test evidence (2)](#tested-locally) &nbsp;·&nbsp; [Try it](#try-it) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [Scope](#scope) &nbsp;·&nbsp; [Contact](#contact) &nbsp;·&nbsp; [Español](README.es.md)
 
 </div>
+
+## Tested locally
+
+**The simulator caught the retry and rejected a job from another tenant.** The first request returned `eligible` and the retry returned `duplicate`. The other cases returned `owner_mismatch` and `inactive_tenant`. This Windows run checked design rules. Tenant isolation in AWS remains unimplemented and untested.
+
+26 Dec 2026 · Windows · Python 3.10.11 · Base revision [`5dc27fd`](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/commit/5dc27fd3a8248068d93cfc2044144a65c4bcb59e)
+
+![PowerShell shows four replay decisions and a validation run covering 82 files and 14 diagrams with zero errors.](assets/local-test/01-tareas-repetidas-y-validacion.png)
+
+<table>
+<tr>
+<td valign="top"><a href="assets/local-test/02-pruebas.png"><img alt="Automated test results" width="400" src="assets/local-test/02-pruebas.png"></a><br><sub>Automated test results</sub></td>
+</tr>
+</table>
+
+[Web gallery (2 screenshots)](https://griffin-it-consulting.github.io/?lang=en#evidence-serverless-saas-platform) · [Full-size screenshot](assets/local-test/01-tareas-repetidas-y-validacion.png) · [Validation record](VALIDATION.md#local-run-with-screenshots--2026-12-26)
+
+**GitHub Actions** · [Event contract and four simulator outcomes on Ubuntu and Windows](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/runs/51962236080) · [1c18078](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/commit/1c18078c4eb4ab66089a02fe5c60df022f4d7485)
+
+**12 tests passed on each operating system.** The simulator evaluated four cases in memory. No AWS application was deployed.
+
+<details>
+<summary><b>View results and test scope</b></summary>
+
+| What was tested | Result |
+| --- | --- |
+| A task arrives for the first time | Accepted (`eligible`) |
+| The same task arrives again | Detected as repeated (`duplicate`) |
+| The task belongs to another company | Rejected (`owner_mismatch`) |
+| The company is inactive | Rejected (`inactive_tenant`) |
+| Design files | 82 checked, 14 diagrams, no errors |
+| Automated tests in the original screenshot | 11 passed |
+
+Local test with synthetic data. See [Try it](#try-it) for the commands.
+
+
+</details>
 
 ## The problem
 
@@ -36,38 +73,6 @@ It is the design of software for several companies (SaaS) on AWS serverless serv
 | What if a job is repeated? | An example that detects the repeat and rejects another company's job |
 | What has to be built? | [Five parts](docs/STACK-CONTRACTS.md) with their boundaries and dependencies |
 | What will it cost? | A [guide to calculating it](COST-ESTIMATION.md) for three usage scenarios, without prices yet |
-
-## Tested locally
-
-**The simulator caught the retry and rejected a job from another tenant.** The first request returned `eligible` and the retry returned `duplicate`. The other cases returned `owner_mismatch` and `inactive_tenant`. This Windows run checked design rules. Tenant isolation in AWS remains unimplemented and untested.
-
-26 Dec 2026 · Windows · Python 3.10.11 · Base revision [`5dc27fd`](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/commit/5dc27fd3a8248068d93cfc2044144a65c4bcb59e)
-
-![PowerShell shows four replay decisions and a validation run covering 82 files and 14 diagrams with zero errors.](assets/local-test/01-tareas-repetidas-y-validacion.png)
-
-[Full-size screenshot](assets/local-test/01-tareas-repetidas-y-validacion.png) · [Validation record](VALIDATION.md#local-run-with-screenshots--2026-12-26)
-
-**GitHub Actions** · [Event contract and four simulator outcomes on Ubuntu and Windows](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/runs/51962236080) · [1c18078](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/commit/1c18078c4eb4ab66089a02fe5c60df022f4d7485)
-
-**12 tests passed on each operating system.** The simulator evaluated four cases in memory. No AWS application was deployed.
-
-<details>
-<summary><b>Results and supporting screenshots (1)</b></summary>
-
-| What was tested | Result |
-| --- | --- |
-| A task arrives for the first time | Accepted (`eligible`) |
-| The same task arrives again | Detected as repeated (`duplicate`) |
-| The task belongs to another company | Rejected (`owner_mismatch`) |
-| The company is inactive | Rejected (`inactive_tenant`) |
-| Design files | 82 checked, 14 diagrams, no errors |
-| Automated tests in the original screenshot | 11 passed |
-
-Local test with synthetic data. See [Try it](#try-it) for the commands.
-
-- [Automated test results](assets/local-test/02-pruebas.png)
-
-</details>
 
 ## Try it
 

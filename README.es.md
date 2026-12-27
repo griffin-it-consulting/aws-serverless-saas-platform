@@ -8,9 +8,46 @@
 
 [![Estado de las pruebas](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/workflows/checks.yml)
 
-[Evidencia](#probada-en-local) &nbsp;·&nbsp; [Pruébala](#pruébala) &nbsp;·&nbsp; [Arquitectura](#arquitectura) &nbsp;·&nbsp; [Alcance](#alcance) &nbsp;·&nbsp; [Contacto](#contacto) &nbsp;·&nbsp; [English](README.md)
+[Evidencia (2)](#probada-en-local) &nbsp;·&nbsp; [Pruébala](#pruébala) &nbsp;·&nbsp; [Arquitectura](#arquitectura) &nbsp;·&nbsp; [Alcance](#alcance) &nbsp;·&nbsp; [Contacto](#contacto) &nbsp;·&nbsp; [English](README.md)
 
 </div>
+
+## Probada en local
+
+**El simulador detectó el reintento y rechazó la tarea de otra empresa.** La primera solicitud obtuvo `eligible` y el reintento, `duplicate`. Los otros casos devolvieron `owner_mismatch` e `inactive_tenant`. La prueba validó reglas de diseño en Windows. El aislamiento entre clientes en AWS sigue pendiente de implementación y prueba.
+
+26 dic 2026 · Windows · Python 3.10.11 · Código base [`5dc27fd`](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/commit/5dc27fd3a8248068d93cfc2044144a65c4bcb59e)
+
+![PowerShell muestra cuatro decisiones del simulador y la validación de 82 archivos y 14 diagramas sin errores.](assets/local-test/01-tareas-repetidas-y-validacion.png)
+
+<table>
+<tr>
+<td valign="top"><a href="assets/local-test/02-pruebas.png"><img alt="Resultados de las pruebas automáticas" width="400" src="assets/local-test/02-pruebas.png"></a><br><sub>Resultados de las pruebas automáticas</sub></td>
+</tr>
+</table>
+
+[Galería web (2 capturas)](https://griffin-it-consulting.github.io/?lang=es#evidence-serverless-saas-platform) · [Ampliar captura](assets/local-test/01-tareas-repetidas-y-validacion.png) · [Registro de validación](VALIDATION.md#local-run-with-screenshots--2026-12-26)
+
+**GitHub Actions** · [Contrato de eventos y cuatro respuestas del simulador en Ubuntu y Windows](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/runs/51962236080) · [1c18078](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/commit/1c18078c4eb4ab66089a02fe5c60df022f4d7485)
+
+**12 pruebas superadas por sistema operativo.** El simulador evaluó cuatro casos en memoria. No se desplegó la aplicación en AWS.
+
+<details>
+<summary><b>Ver resultados y alcance de la prueba</b></summary>
+
+| Qué se probó | Resultado |
+| --- | --- |
+| Una tarea llega por primera vez | Aceptada (`eligible`) |
+| La misma tarea llega otra vez | Detectada como repetida (`duplicate`) |
+| La tarea pertenece a otra empresa | Rechazada (`owner_mismatch`) |
+| La empresa está inactiva | Rechazada (`inactive_tenant`) |
+| Archivos del diseño | 82 revisados, 14 diagramas, sin errores |
+| Pruebas automáticas de la captura original | 11 aprobadas |
+
+Prueba local con datos ficticios. Los comandos para repetirla figuran en [Pruébala](#pruébala).
+
+
+</details>
 
 ## El problema
 
@@ -36,38 +73,6 @@ Es el diseño de un software para varias empresas (SaaS) sobre servicios sin ser
 | ¿Y si una tarea se repite? | Un ejemplo que detecta la repetición y rechaza la tarea de otra empresa |
 | ¿Qué hay que construir? | [Cinco partes](docs/STACK-CONTRACTS.md) con sus límites y dependencias |
 | ¿Cuánto costará? | Una [guía para calcularlo](COST-ESTIMATION.md) en tres escenarios de uso, todavía sin precios |
-
-## Probada en local
-
-**El simulador detectó el reintento y rechazó la tarea de otra empresa.** La primera solicitud obtuvo `eligible` y el reintento, `duplicate`. Los otros casos devolvieron `owner_mismatch` e `inactive_tenant`. La prueba validó reglas de diseño en Windows. El aislamiento entre clientes en AWS sigue pendiente de implementación y prueba.
-
-26 dic 2026 · Windows · Python 3.10.11 · Código base [`5dc27fd`](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/commit/5dc27fd3a8248068d93cfc2044144a65c4bcb59e)
-
-![PowerShell muestra cuatro decisiones del simulador y la validación de 82 archivos y 14 diagramas sin errores.](assets/local-test/01-tareas-repetidas-y-validacion.png)
-
-[Ampliar captura](assets/local-test/01-tareas-repetidas-y-validacion.png) · [Registro de validación](VALIDATION.md#local-run-with-screenshots--2026-12-26)
-
-**GitHub Actions** · [Contrato de eventos y cuatro respuestas del simulador en Ubuntu y Windows](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/runs/51962236080) · [1c18078](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/commit/1c18078c4eb4ab66089a02fe5c60df022f4d7485)
-
-**12 pruebas superadas por sistema operativo.** El simulador evaluó cuatro casos en memoria. No se desplegó la aplicación en AWS.
-
-<details>
-<summary><b>Resultados y capturas adicionales (1)</b></summary>
-
-| Qué se probó | Resultado |
-| --- | --- |
-| Una tarea llega por primera vez | Aceptada (`eligible`) |
-| La misma tarea llega otra vez | Detectada como repetida (`duplicate`) |
-| La tarea pertenece a otra empresa | Rechazada (`owner_mismatch`) |
-| La empresa está inactiva | Rechazada (`inactive_tenant`) |
-| Archivos del diseño | 82 revisados, 14 diagramas, sin errores |
-| Pruebas automáticas de la captura original | 11 aprobadas |
-
-Prueba local con datos ficticios. Los comandos para repetirla figuran en [Pruébala](#pruébala).
-
-- [Resultados de las pruebas automáticas](assets/local-test/02-pruebas.png)
-
-</details>
 
 ## Pruébala
 
