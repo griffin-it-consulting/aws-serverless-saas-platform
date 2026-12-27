@@ -1,27 +1,29 @@
 <div align="center">
 
-<a href="https://github.com/griffin-it-consulting"><img src="assets/banner.png" alt="AWS Serverless SaaS Platform" width="100%"></a>
+<a href="https://github.com/griffin-it-consulting"><img src="assets/banner.png" alt="AWS 04/07 · AWS Serverless SaaS Platform" width="100%"></a>
 
 # AWS Serverless SaaS Platform
 
-**Evaluate how a multi-tenant service should handle repeated events and jobs owned by other tenants.**
+**What happens when a job repeats or a different tenant tries to access it?**
 
 [![Check status](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/workflows/checks.yml)
 
-[Test evidence (2)](#tested-locally) &nbsp;·&nbsp; [Try it](#try-it) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [Scope](#scope) &nbsp;·&nbsp; [Contact](#contact) &nbsp;·&nbsp; [Español](README.es.md)
+[Español](README.es.md) · [Test evidence (2)](#tested-locally) · [Architecture](#architecture) · [Try it](#try-it) · [Scope](#scope) · [Contact](#contact)
 
 </div>
 
 ## Tested locally
 
+The **in-memory simulator** detected a duplicate job and rejected a job from another tenant. [Screenshot](assets/local-test/01-tareas-repetidas-y-validacion.png)
+
 26 Dec 2026 · Windows · Python 3.10.11 · Base revision [`5dc27fd`](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/commit/5dc27fd3a8248068d93cfc2044144a65c4bcb59e)
 
-| Check | Evidence | Source |
-| --- | --- | --- |
-| Test | The simulator caught a duplicate and rejected another tenant’s job. | [Screenshot](assets/local-test/01-tareas-repetidas-y-validacion.png) |
-| Result | Four in-memory cases. The reference run passed 12 tests per operating system. | [CI](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/runs/51962236080) |
-| Security | Secrets, Python code and known dependency vulnerabilities. | [Scan](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/runs/52077188177) |
-| Limit | Tenant isolation in AWS remains to be implemented and tested. | [Scope](#scope) |
+| Check | Observed result and evidence |
+| --- | --- |
+| **Coverage** | Four in-memory cases. The reference run passed 12 tests per operating system. [CI](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/runs/51962236080) |
+| **Security** | Secrets, Python code and known dependency vulnerabilities. [Scan](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/runs/52077188177) |
+
+> **Test boundary.** Tenant isolation in AWS remains to be implemented and tested. [Scope](#scope)
 
 [Open in cinema mode (2 screenshots)](https://griffin-it-consulting.github.io/?lang=en#evidence-serverless-saas-platform) · [Validation record](VALIDATION.md#local-run-with-screenshots--2026-12-26)
 
@@ -131,6 +133,8 @@ It is the design of software for several companies (SaaS) on AWS serverless serv
 
 ## Try it
 
+Replay four cases in memory and validate the design contracts locally. The simulation uses no AWS resources.
+
 <details>
 <summary><b>Run the local test step by step</b></summary>
 
@@ -175,6 +179,8 @@ The example works in memory. A real system must store this control durably. `val
 
 ## Scope
 
+[Full validation record](VALIDATION.md) · Coverage, risks and open checks
+
 <details>
 <summary><b>Coverage, previous checks and limitations</b></summary>
 
@@ -198,28 +204,38 @@ The example works in memory. A real system must store this control durably. `val
 
 **Costs and safety.** Running the examples creates no AWS charges. Building and operating the system would, and there is no estimate in dollars yet. A budget alert warns but does not stop spending. [Security](SECURITY.md)
 
-[Full validation record](VALIDATION.md)
-
 </details>
 
 ## Contact
 
-**Next step: a review of your SaaS design.** It can start with one type of data and one background job. The result can be a permissions table, a list of open decisions and a staged build plan. [Contact Emanuel González Michea](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/) and say who will use the system, what data it will store and how many companies you expect.
+Describe one job and specify which tenants should be able to read or retry it.
 
-Scope, price and support are agreed separately. This repository does not include a managed service or a service-level agreement (SLA). The project is independent and is not affiliated with or endorsed by AWS.
+**[Request a review](https://griffin-it-consulting.github.io/?lang=en#contacto)** · [Email](mailto:emanuelgm1998@gmail.com)
 
-[Proposed pilot](COMMERCIAL-BRIEF.md) · [What it covers](PRODUCT.md) · [Compare the AWS demonstrations](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.md) · [Published design](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/releases/tag/architecture-v3)
+[Proposed pilot](COMMERCIAL-BRIEF.md) · [What it covers](PRODUCT.md) · [Compare solutions](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.md) · [Published design](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/releases/tag/architecture-v3)
 
 **License.** [Evaluation only](LICENSE). You may read the code and try it in order to evaluate it. Commercial use, production use and redistribution require a written agreement with the author. This is not an open source license.
 
+Scope, price and support are agreed separately. This repository does not include a managed service or a service-level agreement (SLA). The project is independent and is not affiliated with or endorsed by AWS.
+
 ## Author
 
-**Emanuel G.Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/)
+**Emanuel G.Michea** · [GitHub](https://github.com/griffin-it-consulting) · [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/) · [Griffin IT Consulting](https://griffin-it-consulting.github.io/?lang=en)
 
-<a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" height="40" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a> &nbsp; <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" height="40" alt="CompTIA Security+ ce" title="CompTIA Security+ ce"></a>
+<p>
+<a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" alt="" height="30" align="middle">&nbsp; AWS Certified Developer – Associate</a><br>
+<a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" alt="" height="30" align="middle">&nbsp; CompTIA Security+ ce</a><br>
+<a href="https://www.credly.com/badges/f972389d-ac86-4ac6-8838-763461348dc6"><img src="assets/amd-rocm-associate.png" alt="" height="30" align="middle">&nbsp; AMD ROCm Certified Associate</a>
+</p>
+
+<p>
+<a href="https://www.credly.com/users/emanuel-gonzalez-michea/badges/credly"><img src="assets/credly.png" alt="Credly by Pearson" height="17" align="middle"></a>
+</p>
+
+---
 
 <div align="center">
 
-More demonstrations: [Container Platform](https://github.com/griffin-it-consulting/aws-container-platform) &nbsp;·&nbsp; [Business Automation](https://github.com/griffin-it-consulting/aws-ai-business-automation) &nbsp;·&nbsp; [View all](https://github.com/griffin-it-consulting)
+[03 · Container Platform](https://github.com/griffin-it-consulting/aws-container-platform) &nbsp; → &nbsp; **04 / 07** &nbsp; → &nbsp; [05 · Cloud Security & CSPM](https://github.com/griffin-it-consulting/aws-cloud-security-platform)
 
 </div>
