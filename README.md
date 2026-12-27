@@ -4,7 +4,7 @@
 
 # AWS Serverless SaaS Platform
 
-**Decide how to keep each client company's data apart, and what has to be built, before you program your SaaS.**
+**Evaluate how a multi-tenant service should handle repeated events and jobs owned by other tenants.**
 
 [![Check status](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/workflows/checks.yml)
 
@@ -14,26 +14,29 @@
 
 ## Tested locally
 
-**The simulator caught the retry and rejected a job from another tenant.** The first request returned `eligible` and the retry returned `duplicate`. The other cases returned `owner_mismatch` and `inactive_tenant`. This Windows run checked design rules. Tenant isolation in AWS remains unimplemented and untested.
-
 26 Dec 2026 · Windows · Python 3.10.11 · Base revision [`5dc27fd`](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/commit/5dc27fd3a8248068d93cfc2044144a65c4bcb59e)
 
+| Check | Evidence | Source |
+| --- | --- | --- |
+| Test | The simulator caught a duplicate and rejected another tenant’s job. | [Screenshot](assets/local-test/01-tareas-repetidas-y-validacion.png) |
+| Result | Four in-memory cases. The reference run passed 12 tests per operating system. | [CI](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/runs/51962236080) |
+| Security | Secrets, Python code and known dependency vulnerabilities. | [Scan](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/runs/52077188177) |
+| Limit | Tenant isolation in AWS remains to be implemented and tested. | [Scope](#scope) |
+
+[Open in cinema mode (2 screenshots)](https://griffin-it-consulting.github.io/?lang=en#evidence-serverless-saas-platform) · [Validation record](VALIDATION.md#local-run-with-screenshots--2026-12-26)
+
 [![PowerShell shows four replay decisions and a validation run covering 82 files and 14 diagrams with zero errors.](assets/local-test/01-tareas-repetidas-y-validacion.png)](https://griffin-it-consulting.github.io/?lang=en#evidence-serverless-saas-platform)
+
+<details>
+<summary><b>Full results and original screenshots</b></summary>
+
+**The simulator caught the retry and rejected a job from another tenant.** The first request returned `eligible` and the retry returned `duplicate`. The other cases returned `owner_mismatch` and `inactive_tenant`. This Windows run checked design rules. Tenant isolation in AWS remains unimplemented and untested.
 
 <table>
 <tr>
 <td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=en#evidence-serverless-saas-platform/2"><img alt="Automated test results" width="400" src="assets/local-test/02-pruebas.png"></a><br><sub>Automated test results · <a href="assets/local-test/02-pruebas.png">Original</a></sub></td>
 </tr>
 </table>
-
-[Open in cinema mode (2 screenshots)](https://griffin-it-consulting.github.io/?lang=en#evidence-serverless-saas-platform) · [Full-size screenshot](assets/local-test/01-tareas-repetidas-y-validacion.png) · [Validation record](VALIDATION.md#local-run-with-screenshots--2026-12-26)
-
-**GitHub Actions** · [Event contract and four simulator outcomes on Ubuntu and Windows](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/runs/51962236080) · [1c18078](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/commit/1c18078c4eb4ab66089a02fe5c60df022f4d7485)
-
-**12 tests passed on each operating system.** The simulator evaluated four cases in memory. No AWS application was deployed.
-
-<details>
-<summary><b>View results and test scope</b></summary>
 
 | What was tested | Result |
 | --- | --- |
@@ -48,6 +51,56 @@ Local test with synthetic data. See [Try it](#try-it) for the commands.
 
 
 </details>
+
+### GitHub Actions verification
+
+[Automated checks](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/runs/52077188265) · [Security](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/runs/52077188177) · [0839849](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/commit/08398491f3e86a7675ecd3baa778ecfbda7a5351)
+
+<details>
+<summary><b>Reference run and methodology</b></summary>
+
+**GitHub Actions** · [Event contract and four simulator outcomes on Ubuntu and Windows](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/runs/51962236080) · [1c18078](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/commit/1c18078c4eb4ab66089a02fe5c60df022f4d7485)
+
+**12 tests passed on each operating system.** The simulator evaluated four cases in memory. No AWS application was deployed.
+
+</details>
+
+## Architecture
+
+![Local test · event contract. JSON event → Python → In-memory state. Proposed AWS design · not deployed. API Gateway → AWS Lambda → DynamoDB.](assets/architecture-en.svg)
+
+**What happens after a restart?** The example detects duplicates in a single process. A restart clears its history. Isolation in AWS requires an implementation with persistent state.
+
+**Next validation.** Replay the event across a restart and check for one durable transition. Independently verify that a different tenant cannot read the record.
+
+[Architecture view](assets/architecture-en.svg) · [Simulator](scripts/replay.py) · [Console test](tests/test_replay_console.py) · [Related screenshot](assets/local-test/02-pruebas.png)
+
+The design proposes a web page delivered by CloudFront, sign-in with Cognito and an API built on Lambda functions. Every operation must check the company, the role and the owner of the data before reaching DynamoDB.
+
+[14 editable diagrams](architecture/diagrams/README.md) · [Design decisions](ARCHITECTURE-DECISIONS.md) · [Specification](architecture/ARCHITECTURE.md) · [Overview](architecture/diagrams/high-level.png)
+
+<details>
+<summary><b>Technical details</b></summary>
+
+- **Access.** Cognito with PKCE, verified tokens and memberships stored on the server.
+- **Data.** DynamoDB keys per company, bounded queries and version control.
+- **Jobs.** Transactional outbox, EventBridge, SQS and separate dead-letter queues.
+- **Planned application.** React, TypeScript and Python on Lambda.
+- **Profiles.** `starter` covers the basic application. `professional` adds events and queues. `enterprise` adds per-environment control. They are design configurations: they do not create resources yet.
+
+[Configuration](docs/CONFIGURATION.md) · [Operations](docs/OPERATIONS.md) · [AWS Well-Architected](docs/WELL-ARCHITECTED.md)
+
+| Folder | Contents |
+| --- | --- |
+| [architecture](architecture/) | Specification, diagrams and threat model |
+| [contracts](contracts/) / [config](config/) | Event and configuration formats |
+| [docs](docs/) | Data, parts, operations and future deployment |
+| [scripts](scripts/) / [tests](tests/) | Validation, example and tests |
+
+</details>
+
+<details>
+<summary><b>Problem, decisions and deliverables</b></summary>
 
 ## The problem
 
@@ -74,7 +127,12 @@ It is the design of software for several companies (SaaS) on AWS serverless serv
 | What has to be built? | [Five parts](docs/STACK-CONTRACTS.md) with their boundaries and dependencies |
 | What will it cost? | A [guide to calculating it](COST-ESTIMATION.md) for three usage scenarios, without prices yet |
 
+</details>
+
 ## Try it
+
+<details>
+<summary><b>Run the local test step by step</b></summary>
 
 Everything here runs on your computer. You need Git and Python 3.10 or later. No AWS account is needed and nothing is created in AWS.
 
@@ -113,41 +171,12 @@ The example works in memory. A real system must store this control durably. `val
 
 [Tests and package](QUICKSTART.md)
 
-## Architecture
-
-![Local test · event contract. JSON event → Python → In-memory state. Proposed AWS design · not deployed. API Gateway → AWS Lambda → DynamoDB.](assets/architecture-en.svg)
-
-**What happens after a restart?** The example detects duplicates in a single process. A restart clears its history. Isolation in AWS requires an implementation with persistent state.
-
-**Next validation.** Replay the event across a restart and check for one durable transition. Independently verify that a different tenant cannot read the record.
-
-[Architecture view](assets/architecture-en.svg) · [Simulator](scripts/replay.py) · [Console test](tests/test_replay_console.py) · [Related screenshot](assets/local-test/02-pruebas.png)
-
-The design proposes a web page delivered by CloudFront, sign-in with Cognito and an API built on Lambda functions. Every operation must check the company, the role and the owner of the data before reaching DynamoDB.
-
-[14 editable diagrams](architecture/diagrams/README.md) · [Design decisions](ARCHITECTURE-DECISIONS.md) · [Specification](architecture/ARCHITECTURE.md) · [Overview](architecture/diagrams/high-level.png)
-
-<details>
-<summary><b>Technical details</b></summary>
-
-- **Access.** Cognito with PKCE, verified tokens and memberships stored on the server.
-- **Data.** DynamoDB keys per company, bounded queries and version control.
-- **Jobs.** Transactional outbox, EventBridge, SQS and separate dead-letter queues.
-- **Planned application.** React, TypeScript and Python on Lambda.
-- **Profiles.** `starter` covers the basic application. `professional` adds events and queues. `enterprise` adds per-environment control. They are design configurations: they do not create resources yet.
-
-[Configuration](docs/CONFIGURATION.md) · [Operations](docs/OPERATIONS.md) · [AWS Well-Architected](docs/WELL-ARCHITECTED.md)
-
-| Folder | Contents |
-| --- | --- |
-| [architecture](architecture/) | Specification, diagrams and threat model |
-| [contracts](contracts/) / [config](config/) | Event and configuration formats |
-| [docs](docs/) | Data, parts, operations and future deployment |
-| [scripts](scripts/) / [tests](tests/) | Validation, example and tests |
-
 </details>
 
 ## Scope
+
+<details>
+<summary><b>Coverage, previous checks and limitations</b></summary>
 
 **This is a demonstration with fictitious data.** The companies, jobs and configurations are examples. They do not come from a client, and this repository reports no client results.
 
@@ -171,6 +200,8 @@ The design proposes a web page delivered by CloudFront, sign-in with Cognito and
 
 [Full validation record](VALIDATION.md)
 
+</details>
+
 ## Contact
 
 **Next step: a review of your SaaS design.** It can start with one type of data and one background job. The result can be a permissions table, a list of open decisions and a staged build plan. [Contact Emanuel González Michea](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/) and say who will use the system, what data it will store and how many companies you expect.
@@ -183,7 +214,7 @@ Scope, price and support are agreed separately. This repository does not include
 
 ## Author
 
-**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/)
+**Emanuel G.Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/)
 
 <a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" height="40" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a> &nbsp; <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" height="40" alt="CompTIA Security+ ce" title="CompTIA Security+ ce"></a>
 

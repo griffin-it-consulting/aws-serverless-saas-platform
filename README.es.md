@@ -4,7 +4,7 @@
 
 # AWS Serverless SaaS Platform
 
-**Decide cómo separar los datos de cada empresa cliente, y qué hay que construir, antes de programar tu SaaS.**
+**Evaluar cómo debería responder un servicio multiempresa a eventos repetidos y tareas de otros clientes.**
 
 [![Estado de las pruebas](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/workflows/checks.yml)
 
@@ -14,26 +14,29 @@
 
 ## Probada en local
 
-**El simulador detectó el reintento y rechazó la tarea de otra empresa.** La primera solicitud obtuvo `eligible` y el reintento, `duplicate`. Los otros casos devolvieron `owner_mismatch` e `inactive_tenant`. La prueba validó reglas de diseño en Windows. El aislamiento entre clientes en AWS sigue pendiente de implementación y prueba.
-
 26 dic 2026 · Windows · Python 3.10.11 · Código base [`5dc27fd`](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/commit/5dc27fd3a8248068d93cfc2044144a65c4bcb59e)
 
+| Control | Evidencia | Fuente |
+| --- | --- | --- |
+| Prueba | El simulador detectó el duplicado y rechazó una tarea de otra empresa. | [Captura](assets/local-test/01-tareas-repetidas-y-validacion.png) |
+| Resultado | Cuatro casos en memoria. La ejecución de referencia pasó 12 pruebas por sistema operativo. | [CI](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/runs/51962236080) |
+| Seguridad | Secretos, código Python y vulnerabilidades conocidas en dependencias. | [Análisis](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/runs/52077188177) |
+| Límite | El aislamiento entre clientes en AWS queda pendiente de implementación y prueba. | [Alcance](#alcance) |
+
+[Abrir en modo cine (2 capturas)](https://griffin-it-consulting.github.io/?lang=es#evidence-serverless-saas-platform) · [Registro de validación](VALIDATION.md#local-run-with-screenshots--2026-12-26)
+
 [![PowerShell muestra cuatro decisiones del simulador y la validación de 82 archivos y 14 diagramas sin errores.](assets/local-test/01-tareas-repetidas-y-validacion.png)](https://griffin-it-consulting.github.io/?lang=es#evidence-serverless-saas-platform)
+
+<details>
+<summary><b>Resultados completos y capturas originales</b></summary>
+
+**El simulador detectó el reintento y rechazó la tarea de otra empresa.** La primera solicitud obtuvo `eligible` y el reintento, `duplicate`. Los otros casos devolvieron `owner_mismatch` e `inactive_tenant`. La prueba validó reglas de diseño en Windows. El aislamiento entre clientes en AWS sigue pendiente de implementación y prueba.
 
 <table>
 <tr>
 <td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=es#evidence-serverless-saas-platform/2"><img alt="Resultados de las pruebas automáticas" width="400" src="assets/local-test/02-pruebas.png"></a><br><sub>Resultados de las pruebas automáticas · <a href="assets/local-test/02-pruebas.png">Original</a></sub></td>
 </tr>
 </table>
-
-[Abrir en modo cine (2 capturas)](https://griffin-it-consulting.github.io/?lang=es#evidence-serverless-saas-platform) · [Ampliar captura](assets/local-test/01-tareas-repetidas-y-validacion.png) · [Registro de validación](VALIDATION.md#local-run-with-screenshots--2026-12-26)
-
-**GitHub Actions** · [Contrato de eventos y cuatro respuestas del simulador en Ubuntu y Windows](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/runs/51962236080) · [1c18078](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/commit/1c18078c4eb4ab66089a02fe5c60df022f4d7485)
-
-**12 pruebas superadas por sistema operativo.** El simulador evaluó cuatro casos en memoria. No se desplegó la aplicación en AWS.
-
-<details>
-<summary><b>Ver resultados y alcance de la prueba</b></summary>
 
 | Qué se probó | Resultado |
 | --- | --- |
@@ -48,6 +51,56 @@ Prueba local con datos ficticios. Los comandos para repetirla figuran en [Pruéb
 
 
 </details>
+
+### Verificación en GitHub Actions
+
+[Pruebas automatizadas](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/runs/52077188265) · [Seguridad](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/runs/52077188177) · [0839849](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/commit/08398491f3e86a7675ecd3baa778ecfbda7a5351)
+
+<details>
+<summary><b>Ejecución de referencia y metodología</b></summary>
+
+**GitHub Actions** · [Contrato de eventos y cuatro respuestas del simulador en Ubuntu y Windows](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/runs/51962236080) · [1c18078](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/commit/1c18078c4eb4ab66089a02fe5c60df022f4d7485)
+
+**12 pruebas superadas por sistema operativo.** El simulador evaluó cuatro casos en memoria. No se desplegó la aplicación en AWS.
+
+</details>
+
+## Arquitectura
+
+![Prueba local · contrato de eventos. Evento JSON → Python → Memoria local. Diseño AWS propuesto · sin desplegar. API Gateway → AWS Lambda → DynamoDB.](assets/architecture-es.svg)
+
+**¿Qué ocurre tras reiniciar el proceso?** El ejemplo detecta duplicados dentro del proceso. Al reiniciarlo se pierde el historial. El aislamiento en AWS requiere una implementación con estado persistente.
+
+**Próxima validación.** Repetir el evento tras un reinicio y comprobar una sola transición persistente. Verificar por separado que otra empresa no pueda leer el registro.
+
+[Vista de arquitectura](assets/architecture-es.svg) · [Simulador](scripts/replay.py) · [Prueba de consola](tests/test_replay_console.py) · [Ver captura relacionada](assets/local-test/02-pruebas.png)
+
+El diseño propone una página web entregada por CloudFront, inicio de sesión con Cognito y una API con funciones Lambda. Cada operación debe comprobar la empresa, el rol y el propietario del dato antes de llegar a DynamoDB.
+
+[14 diagramas editables](architecture/diagrams/README.md) · [Decisiones de diseño](ARCHITECTURE-DECISIONS.md) · [Guía de arquitectura](docs/GUIA-ARQUITECTURA.es.md) · [Vista general](architecture/diagrams/high-level.png)
+
+<details>
+<summary><b>Detalles técnicos</b></summary>
+
+- **Acceso.** Cognito con PKCE, tokens verificados y membresías guardadas en el servidor.
+- **Datos.** Claves de DynamoDB por empresa, consultas acotadas y control de versiones.
+- **Tareas.** Outbox transaccional, EventBridge, SQS y colas de errores separadas.
+- **Aplicación prevista.** React, TypeScript y Python en Lambda.
+- **Perfiles.** `starter` cubre la aplicación básica. `professional` agrega eventos y colas. `enterprise` agrega control por entorno. Son configuraciones del diseño: todavía no crean recursos.
+
+[Especificación](architecture/ARCHITECTURE.md) · [Configuración](docs/CONFIGURATION.md) · [Operación](docs/OPERATIONS.md) · [AWS Well-Architected](docs/WELL-ARCHITECTED.md)
+
+| Carpeta | Contenido |
+| --- | --- |
+| [architecture](architecture/) | Especificación, diagramas y modelo de amenazas |
+| [contracts](contracts/) / [config](config/) | Formato de eventos y de configuración |
+| [docs](docs/) | Datos, partes, operación y despliegue futuro |
+| [scripts](scripts/) / [tests](tests/) | Validación, ejemplo y pruebas |
+
+</details>
+
+<details>
+<summary><b>Problema, decisiones y entregables</b></summary>
 
 ## El problema
 
@@ -74,7 +127,12 @@ Es el diseño de un software para varias empresas (SaaS) sobre servicios sin ser
 | ¿Qué hay que construir? | [Cinco partes](docs/STACK-CONTRACTS.md) con sus límites y dependencias |
 | ¿Cuánto costará? | Una [guía para calcularlo](COST-ESTIMATION.md) en tres escenarios de uso, todavía sin precios |
 
+</details>
+
 ## Pruébala
+
+<details>
+<summary><b>Reproducir la prueba local paso a paso</b></summary>
 
 Todo esto se ejecuta en tu computador. Necesitas Git y Python 3.10 o posterior. No hace falta una cuenta de AWS y no se crea nada en AWS.
 
@@ -113,41 +171,12 @@ El ejemplo trabaja en memoria. Un sistema real necesita guardar este control de 
 
 [Pruebas y paquete](QUICKSTART.md)
 
-## Arquitectura
-
-![Prueba local · contrato de eventos. Evento JSON → Python → Memoria local. Diseño AWS propuesto · sin desplegar. API Gateway → AWS Lambda → DynamoDB.](assets/architecture-es.svg)
-
-**¿Qué ocurre tras reiniciar el proceso?** El ejemplo detecta duplicados dentro del proceso. Al reiniciarlo se pierde el historial. El aislamiento en AWS requiere una implementación con estado persistente.
-
-**Próxima validación.** Repetir el evento tras un reinicio y comprobar una sola transición persistente. Verificar por separado que otra empresa no pueda leer el registro.
-
-[Vista de arquitectura](assets/architecture-es.svg) · [Simulador](scripts/replay.py) · [Prueba de consola](tests/test_replay_console.py) · [Ver captura relacionada](assets/local-test/02-pruebas.png)
-
-El diseño propone una página web entregada por CloudFront, inicio de sesión con Cognito y una API con funciones Lambda. Cada operación debe comprobar la empresa, el rol y el propietario del dato antes de llegar a DynamoDB.
-
-[14 diagramas editables](architecture/diagrams/README.md) · [Decisiones de diseño](ARCHITECTURE-DECISIONS.md) · [Guía de arquitectura](docs/GUIA-ARQUITECTURA.es.md) · [Vista general](architecture/diagrams/high-level.png)
-
-<details>
-<summary><b>Detalles técnicos</b></summary>
-
-- **Acceso.** Cognito con PKCE, tokens verificados y membresías guardadas en el servidor.
-- **Datos.** Claves de DynamoDB por empresa, consultas acotadas y control de versiones.
-- **Tareas.** Outbox transaccional, EventBridge, SQS y colas de errores separadas.
-- **Aplicación prevista.** React, TypeScript y Python en Lambda.
-- **Perfiles.** `starter` cubre la aplicación básica. `professional` agrega eventos y colas. `enterprise` agrega control por entorno. Son configuraciones del diseño: todavía no crean recursos.
-
-[Especificación](architecture/ARCHITECTURE.md) · [Configuración](docs/CONFIGURATION.md) · [Operación](docs/OPERATIONS.md) · [AWS Well-Architected](docs/WELL-ARCHITECTED.md)
-
-| Carpeta | Contenido |
-| --- | --- |
-| [architecture](architecture/) | Especificación, diagramas y modelo de amenazas |
-| [contracts](contracts/) / [config](config/) | Formato de eventos y de configuración |
-| [docs](docs/) | Datos, partes, operación y despliegue futuro |
-| [scripts](scripts/) / [tests](tests/) | Validación, ejemplo y pruebas |
-
 </details>
 
 ## Alcance
+
+<details>
+<summary><b>Cobertura, validaciones anteriores y limitaciones</b></summary>
 
 **Esto es una demostración con datos ficticios.** Las empresas, tareas y configuraciones son ejemplos. No provienen de un cliente y este repositorio no presenta resultados de clientes.
 
@@ -171,6 +200,8 @@ El diseño propone una página web entregada por CloudFront, inicio de sesión c
 
 [Registro completo de validación](VALIDATION.md)
 
+</details>
+
 ## Contacto
 
 **Siguiente paso: una revisión del diseño de tu SaaS.** Puede empezar con un tipo de dato y una tarea en segundo plano. El resultado puede ser una tabla de permisos, una lista de decisiones pendientes y un plan de construcción por etapas. [Contacta a Emanuel González Michea](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/) e indica quién usará el sistema, qué datos guardará y cuántas empresas esperas.
@@ -183,7 +214,7 @@ Alcance, precio y soporte se acuerdan por separado. Este repositorio no incluye 
 
 ## Autor
 
-**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/)
+**Emanuel G.Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/)
 
 <a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" height="40" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a> &nbsp; <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" height="40" alt="CompTIA Security+ ce" title="CompTIA Security+ ce"></a>
 
