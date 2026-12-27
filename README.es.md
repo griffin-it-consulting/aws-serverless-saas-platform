@@ -18,15 +18,15 @@
 
 26 dic 2026 · Windows · Python 3.10.11 · Código base [`5dc27fd`](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/commit/5dc27fd3a8248068d93cfc2044144a65c4bcb59e)
 
-![PowerShell muestra cuatro decisiones del simulador y la validación de 82 archivos y 14 diagramas sin errores.](assets/local-test/01-tareas-repetidas-y-validacion.png)
+[![PowerShell muestra cuatro decisiones del simulador y la validación de 82 archivos y 14 diagramas sin errores.](assets/local-test/01-tareas-repetidas-y-validacion.png)](https://griffin-it-consulting.github.io/?lang=es#evidence-serverless-saas-platform)
 
 <table>
 <tr>
-<td valign="top"><a href="assets/local-test/02-pruebas.png"><img alt="Resultados de las pruebas automáticas" width="400" src="assets/local-test/02-pruebas.png"></a><br><sub>Resultados de las pruebas automáticas</sub></td>
+<td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=es#evidence-serverless-saas-platform/2"><img alt="Resultados de las pruebas automáticas" width="400" src="assets/local-test/02-pruebas.png"></a><br><sub>Resultados de las pruebas automáticas · <a href="assets/local-test/02-pruebas.png">Original</a></sub></td>
 </tr>
 </table>
 
-[Galería web (2 capturas)](https://griffin-it-consulting.github.io/?lang=es#evidence-serverless-saas-platform) · [Ampliar captura](assets/local-test/01-tareas-repetidas-y-validacion.png) · [Registro de validación](VALIDATION.md#local-run-with-screenshots--2026-12-26)
+[Abrir en modo cine (2 capturas)](https://griffin-it-consulting.github.io/?lang=es#evidence-serverless-saas-platform) · [Ampliar captura](assets/local-test/01-tareas-repetidas-y-validacion.png) · [Registro de validación](VALIDATION.md#local-run-with-screenshots--2026-12-26)
 
 **GitHub Actions** · [Contrato de eventos y cuatro respuestas del simulador en Ubuntu y Windows](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/runs/51962236080) · [1c18078](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/commit/1c18078c4eb4ab66089a02fe5c60df022f4d7485)
 

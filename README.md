@@ -18,15 +18,15 @@
 
 26 Dec 2026 · Windows · Python 3.10.11 · Base revision [`5dc27fd`](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/commit/5dc27fd3a8248068d93cfc2044144a65c4bcb59e)
 
-![PowerShell shows four replay decisions and a validation run covering 82 files and 14 diagrams with zero errors.](assets/local-test/01-tareas-repetidas-y-validacion.png)
+[![PowerShell shows four replay decisions and a validation run covering 82 files and 14 diagrams with zero errors.](assets/local-test/01-tareas-repetidas-y-validacion.png)](https://griffin-it-consulting.github.io/?lang=en#evidence-serverless-saas-platform)
 
 <table>
 <tr>
-<td valign="top"><a href="assets/local-test/02-pruebas.png"><img alt="Automated test results" width="400" src="assets/local-test/02-pruebas.png"></a><br><sub>Automated test results</sub></td>
+<td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=en#evidence-serverless-saas-platform/2"><img alt="Automated test results" width="400" src="assets/local-test/02-pruebas.png"></a><br><sub>Automated test results · <a href="assets/local-test/02-pruebas.png">Original</a></sub></td>
 </tr>
 </table>
 
-[Web gallery (2 screenshots)](https://griffin-it-consulting.github.io/?lang=en#evidence-serverless-saas-platform) · [Full-size screenshot](assets/local-test/01-tareas-repetidas-y-validacion.png) · [Validation record](VALIDATION.md#local-run-with-screenshots--2026-12-26)
+[Open in cinema mode (2 screenshots)](https://griffin-it-consulting.github.io/?lang=en#evidence-serverless-saas-platform) · [Full-size screenshot](assets/local-test/01-tareas-repetidas-y-validacion.png) · [Validation record](VALIDATION.md#local-run-with-screenshots--2026-12-26)
 
 **GitHub Actions** · [Event contract and four simulator outcomes on Ubuntu and Windows](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/runs/51962236080) · [1c18078](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/commit/1c18078c4eb4ab66089a02fe5c60df022f4d7485)
 
