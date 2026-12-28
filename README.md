@@ -14,31 +14,45 @@
 
 ## Tested locally
 
-The **in-memory simulator** detected a duplicate job and rejected a job from another tenant. [Screenshot](assets/local-test/01-tareas-repetidas-y-validacion.png)
+The **in-memory simulator** detected a duplicate job and rejected a job from another tenant.
 
 26 Dec 2026 · Windows · Python 3.10.11 · Base revision [`5dc27fd`](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/commit/5dc27fd3a8248068d93cfc2044144a65c4bcb59e)
 
-| Check | Observed result and evidence |
-| --- | --- |
-| **Coverage** | Four in-memory cases. The reference run passed 12 tests per operating system. [CI](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/runs/51962236080) |
-| **Security** | Secrets, Python code and known dependency vulnerabilities. [Scan](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/runs/52077188177) |
+<p><a href="assets/local-test/01-tareas-repetidas-y-validacion.png">
+  <picture>
+    <source media="(max-width: 700px)" srcset="assets/evidence-mobile-en.svg">
+    <img src="assets/evidence-en.svg" width="100%" alt="Test summary · LOCAL SIMULATION · 4 cases simulated. First request eligible. Retry duplicate. Wrong tenant owner_mismatch. Inactive tenant inactive_tenant.">
+  </picture>
+</a></p>
+
+[Original screenshot · 1280 × 610](https://raw.githubusercontent.com/griffin-it-consulting/aws-serverless-saas-platform/main/assets/local-test/01-tareas-repetidas-y-validacion.png) · [Cinema mode](https://griffin-it-consulting.github.io/?lang=en#evidence-serverless-saas-platform) · [Validation record](VALIDATION.md#local-run-with-screenshots--2026-12-26)
+
+<details>
+<summary><b>View both original screenshots</b></summary>
+
+**01 · Simulator decisions and design validation**
+
+[![PowerShell shows four replay decisions and a validation run covering 82 files and 14 diagrams with zero errors.](assets/local-test/01-tareas-repetidas-y-validacion.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-serverless-saas-platform/main/assets/local-test/01-tareas-repetidas-y-validacion.png)
+
+[PNG · 1280 × 610](assets/local-test/01-tareas-repetidas-y-validacion.png) · [Cinema mode](https://griffin-it-consulting.github.io/?lang=en#evidence-serverless-saas-platform)
+
+**02 · Local tests at the original revision**
+
+[![Local tests at the original revision](assets/local-test/02-pruebas.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-serverless-saas-platform/main/assets/local-test/02-pruebas.png)
+
+[PNG · 1280 × 610](assets/local-test/02-pruebas.png) · [Cinema mode](https://griffin-it-consulting.github.io/?lang=en#evidence-serverless-saas-platform/2)
+
+</details>
+
+- **Coverage** · Four in-memory cases. The reference run passed 12 tests per operating system. [CI](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/runs/51962236080)
+- **Security** · Secrets, Python code and known dependency vulnerabilities. [Scan](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/runs/52077188177)
 
 > **Test boundary.** Tenant isolation in AWS remains to be implemented and tested. [Scope](#scope)
 
-[Open in cinema mode (2 screenshots)](https://griffin-it-consulting.github.io/?lang=en#evidence-serverless-saas-platform) · [Validation record](VALIDATION.md#local-run-with-screenshots--2026-12-26)
-
-[![PowerShell shows four replay decisions and a validation run covering 82 files and 14 diagrams with zero errors.](assets/local-test/01-tareas-repetidas-y-validacion.png)](https://griffin-it-consulting.github.io/?lang=en#evidence-serverless-saas-platform)
-
 <details>
-<summary><b>Full results and original screenshots</b></summary>
+<summary><b>Results and test conditions</b></summary>
 
 **The simulator caught the retry and rejected a job from another tenant.** The first request returned `eligible` and the retry returned `duplicate`. The other cases returned `owner_mismatch` and `inactive_tenant`. This Windows run checked design rules. Tenant isolation in AWS remains unimplemented and untested.
-
-<table>
-<tr>
-<td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=en#evidence-serverless-saas-platform/2"><img alt="Automated test results" width="400" src="assets/local-test/02-pruebas.png"></a><br><sub>Automated test results · <a href="assets/local-test/02-pruebas.png">Original</a></sub></td>
-</tr>
-</table>
 
 | What was tested | Result |
 | --- | --- |
@@ -50,7 +64,6 @@ The **in-memory simulator** detected a duplicate job and rejected a job from ano
 | Automated tests in the original screenshot | 11 passed |
 
 Local test with synthetic data. See [Try it](#try-it) for the commands.
-
 
 </details>
 

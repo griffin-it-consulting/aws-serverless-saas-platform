@@ -14,31 +14,45 @@
 
 ## Probada en local
 
-El **simulador en memoria** detectó una tarea duplicada y rechazó una de otro cliente. [Captura](assets/local-test/01-tareas-repetidas-y-validacion.png)
+El **simulador en memoria** detectó una tarea duplicada y rechazó una de otro cliente.
 
 26 dic 2026 · Windows · Python 3.10.11 · Código base [`5dc27fd`](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/commit/5dc27fd3a8248068d93cfc2044144a65c4bcb59e)
 
-| Control | Resultado y evidencia |
-| --- | --- |
-| **Cobertura** | Cuatro casos en memoria. La ejecución de referencia pasó 12 pruebas por sistema operativo. [CI](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/runs/51962236080) |
-| **Seguridad** | Secretos, código Python y vulnerabilidades conocidas en dependencias. [Análisis](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/runs/52077188177) |
+<p><a href="assets/local-test/01-tareas-repetidas-y-validacion.png">
+  <picture>
+    <source media="(max-width: 700px)" srcset="assets/evidence-mobile-es.svg">
+    <img src="assets/evidence-es.svg" width="100%" alt="Resumen de la prueba · SIMULACIÓN LOCAL · 4 casos simulados. Primera solicitud eligible. Reintento duplicate. Otro cliente owner_mismatch. Cliente inactivo inactive_tenant.">
+  </picture>
+</a></p>
+
+[Captura original · 1280 × 610](https://raw.githubusercontent.com/griffin-it-consulting/aws-serverless-saas-platform/main/assets/local-test/01-tareas-repetidas-y-validacion.png) · [Modo cine](https://griffin-it-consulting.github.io/?lang=es#evidence-serverless-saas-platform) · [Registro de validación](VALIDATION.md#local-run-with-screenshots--2026-12-26)
+
+<details>
+<summary><b>Ver las 2 capturas originales</b></summary>
+
+**01 · Decisiones del simulador y validación del diseño**
+
+[![PowerShell muestra cuatro decisiones del simulador y la validación de 82 archivos y 14 diagramas sin errores.](assets/local-test/01-tareas-repetidas-y-validacion.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-serverless-saas-platform/main/assets/local-test/01-tareas-repetidas-y-validacion.png)
+
+[PNG · 1280 × 610](assets/local-test/01-tareas-repetidas-y-validacion.png) · [Modo cine](https://griffin-it-consulting.github.io/?lang=es#evidence-serverless-saas-platform)
+
+**02 · Pruebas locales de la revisión original**
+
+[![Pruebas locales de la revisión original](assets/local-test/02-pruebas.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-serverless-saas-platform/main/assets/local-test/02-pruebas.png)
+
+[PNG · 1280 × 610](assets/local-test/02-pruebas.png) · [Modo cine](https://griffin-it-consulting.github.io/?lang=es#evidence-serverless-saas-platform/2)
+
+</details>
+
+- **Cobertura** · Cuatro casos en memoria. La ejecución de referencia pasó 12 pruebas por sistema operativo. [CI](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/runs/51962236080)
+- **Seguridad** · Secretos, código Python y vulnerabilidades conocidas en dependencias. [Análisis](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/runs/52077188177)
 
 > **Límite de la prueba.** El aislamiento entre clientes en AWS queda pendiente de implementación y prueba. [Alcance](#alcance)
 
-[Abrir en modo cine (2 capturas)](https://griffin-it-consulting.github.io/?lang=es#evidence-serverless-saas-platform) · [Registro de validación](VALIDATION.md#local-run-with-screenshots--2026-12-26)
-
-[![PowerShell muestra cuatro decisiones del simulador y la validación de 82 archivos y 14 diagramas sin errores.](assets/local-test/01-tareas-repetidas-y-validacion.png)](https://griffin-it-consulting.github.io/?lang=es#evidence-serverless-saas-platform)
-
 <details>
-<summary><b>Resultados completos y capturas originales</b></summary>
+<summary><b>Resultados y condiciones de la prueba</b></summary>
 
 **El simulador detectó el reintento y rechazó la tarea de otra empresa.** La primera solicitud obtuvo `eligible` y el reintento, `duplicate`. Los otros casos devolvieron `owner_mismatch` e `inactive_tenant`. La prueba validó reglas de diseño en Windows. El aislamiento entre clientes en AWS sigue pendiente de implementación y prueba.
-
-<table>
-<tr>
-<td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=es#evidence-serverless-saas-platform/2"><img alt="Resultados de las pruebas automáticas" width="400" src="assets/local-test/02-pruebas.png"></a><br><sub>Resultados de las pruebas automáticas · <a href="assets/local-test/02-pruebas.png">Original</a></sub></td>
-</tr>
-</table>
 
 | Qué se probó | Resultado |
 | --- | --- |
@@ -50,7 +64,6 @@ El **simulador en memoria** detectó una tarea duplicada y rechazó una de otro 
 | Pruebas automáticas de la captura original | 11 aprobadas |
 
 Prueba local con datos ficticios. Los comandos para repetirla figuran en [Pruébala](#pruébala).
-
 
 </details>
 
