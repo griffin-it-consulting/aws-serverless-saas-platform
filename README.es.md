@@ -17,9 +17,9 @@
 ## Qué existe y qué es diseño
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph C[Primer corte: código probado sin AWS]
-        A["HTTP API con<br/>Cognito"] --> L["Lambda"] -->|credencial de un solo cliente| D[("DynamoDB")]
+        A["HTTP API con<br/>Cognito"] --> L["Lambda"] -->|credencial por cliente| D[("DynamoDB")]
     end
     subgraph P[Solo diseño, sin código]
         Q["Tareas en<br/>segundo plano"]
