@@ -8,8 +8,8 @@ from unittest import mock
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "app")]
 
-import handler  # noqa: E402
-from fake_aws import AccessDenied, FakeDynamoDB  # noqa: E402
+import handler
+from fake_aws import AccessDenied, FakeDynamoDB
 
 ANA, BRUNO = "sub-ana", "sub-bruno"
 
