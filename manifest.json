@@ -99,7 +99,7 @@
     "scripts/replay.py": "c1a5b81c1a0cee87002946e67e1f895a0da496c8c55ae8548157f539b2897618",
     "scripts/validate.py": "1cfb107237e72eaf2267b0af80fc77b65a5982b5a11bb4591a13dbea356bc97e",
     "security/gitleaks.toml": "dfe17beb175539468da9fabbe3af3b98db1ca20cb2b4d1751a2ea266ea8c5591",
-    "tests/test_architecture_views.py": "4159d9547ec9ebf7636753c111ffe99e824c0ccabee99cb5d47e885f7d57e965",
+    "tests/test_architecture_views.py": "f5dbce85df130827dc91a0b0422cd1d0af67f1d7442f167b0ec7524bc908a15f",
     "tests/test_contracts.py": "a53a19ab1a7befc68deb889913a5a1191eac9a4636020b79d84286c5d481bdf6",
     "tests/test_replay.py": "48736e59bbe754832e658cf9a27905cabb153e35c6d1a8289eb45c88c6d2b4d5",
     "tests/test_replay_console.py": "87cc74a2063fd9ece04560a418f76acc9a6a0543d527ca11bf1b9c2d1d91fcfe",
