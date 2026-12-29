@@ -1,5 +1,14 @@
 # Validation evidence
 
+## First slice — 2026-12-29
+
+Run locally on Windows with Python 3.10 and Terraform 1.17.1. Nothing was deployed.
+
+| Check | Result | What it does not prove |
+| --- | --- | --- |
+| Tenant isolation tests | 8 passed | They use an in-memory DynamoDB, not the real service |
+| Terraform mock tests | 3 passed | They check the policy text, not how IAM evaluates it |
+
 ## Local run with screenshots — 2026-12-26
 
 Commit `5dc27fd` was cloned from GitHub and run on Windows with Python 3.10.11 and fictitious data. This is not evidence of AWS. The application and its infrastructure have not been built, so there is nothing to deploy yet. [Screenshots](README.md#tested-locally)
@@ -47,8 +56,8 @@ Package reproducibility covers the source archive under equivalent inputs. Full 
 
 - The five Terraform stacks, their modules and their tests.
 - The React frontend and its Cognito sign-in.
-- The Python API, tenant authorization, DynamoDB adapters and background workers.
-- The local sandbox and the tests that must prove one tenant cannot read another tenant's data.
+- The full Python API and background workers. The [first slice](first-slice/README.md) covers only three routes for one entity.
+- The local sandbox, and the isolation tests against real AWS services.
 - The product CLI, installers and deployment automation.
 - Application and infrastructure scans, a dependency inventory (SBOM) and verified regional prices.
 - Any deployment or test in AWS.

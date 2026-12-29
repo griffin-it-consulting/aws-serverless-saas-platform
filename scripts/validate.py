@@ -6,13 +6,22 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+EXCLUDED = {'.git', 'dist', '.venv', '__pycache__', '.terraform'}
+
+def tree(folder):
+    # Prune before descending: provider folders can exceed the Windows path limit.
+    for path in folder.iterdir():
+        if path.name in EXCLUDED:
+            continue
+        if path.is_dir():
+            yield from tree(path)
+        else:
+            yield path
 
 def validate():
     errors = []
     checked = 0
-    for path in sorted(ROOT.rglob('*')):
-        if not path.is_file() or any(part in {'.git', 'dist', '.venv', '__pycache__'} for part in path.relative_to(ROOT).parts):
-            continue
+    for path in sorted(tree(ROOT)):
         checked += 1
         try:
             if path.suffix == '.json':

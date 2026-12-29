@@ -1,6 +1,6 @@
 # Terraform stack contracts
 
-These contracts specify future Terraform inputs and outputs. Resource implementations are pending.
+These contracts specify future Terraform inputs and outputs. Resource implementations are pending. The [first slice](../first-slice/README.md) is a separate, smaller root that tests tenant isolation before these stacks are built.
 
 | Stack | Inputs | Outputs | Persistent ownership |
 | --- | --- | --- | --- |

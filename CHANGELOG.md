@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added a first slice with Lambda, DynamoDB and Terraform, plus tenant isolation tests. It is not deployed.
+
 ## Architecture V3 — 2026-12-05
 
 - Published the architecture specification.
