@@ -4,10 +4,10 @@ A small working cut of the design: create, list and read resources that belong t
 
 ```mermaid
 flowchart LR
-    U[User] -. JWT .-> A[HTTP API]
-    A -.-> L[Lambda]
-    L -. "1. USER# partition only" .-> D[(DynamoDB)]
-    L -. "2. session tagged with the tenant" .-> R[Data role]
+    U["User"] -. JWT .-> A["HTTP API"]
+    A -.-> L["Lambda"]
+    L -. "1. USER# partition only" .-> D[("DynamoDB")]
+    L -. "2. session tagged with the tenant" .-> R["Data role"]
     R -. "TENANT# partition of that tenant" .-> D
 ```
 

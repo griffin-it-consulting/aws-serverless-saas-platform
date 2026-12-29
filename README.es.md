@@ -19,12 +19,12 @@
 ```mermaid
 flowchart LR
     subgraph C[Primer corte: código probado sin AWS]
-        A[HTTP API con Cognito] --> L[Lambda] -->|credencial de un solo cliente| D[(DynamoDB)]
+        A["HTTP API con<br/>Cognito"] --> L["Lambda"] -->|credencial de un solo cliente| D[("DynamoDB")]
     end
     subgraph P[Solo diseño, sin código]
-        Q[Tareas en segundo plano]
-        B[Planes y facturación]
-        O[Operación y alarmas]
+        Q["Tareas en<br/>segundo plano"]
+        B["Planes y<br/>facturación"]
+        O["Operación y<br/>alarmas"]
     end
     L -.-> Q
     D -.-> B

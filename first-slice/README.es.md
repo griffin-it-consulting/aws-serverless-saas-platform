@@ -4,10 +4,10 @@ Una parte pequeña y funcional del diseño: crear, listar y leer recursos que pe
 
 ```mermaid
 flowchart LR
-    U[Usuario] -. JWT .-> A[HTTP API]
-    A -.-> L[Lambda]
-    L -. "1. Solo la partición USER#" .-> D[(DynamoDB)]
-    L -. "2. Sesión etiquetada con el cliente" .-> R[Rol de datos]
+    U["Usuario"] -. JWT .-> A["HTTP API"]
+    A -.-> L["Lambda"]
+    L -. "1. Solo la partición USER#" .-> D[("DynamoDB")]
+    L -. "2. Sesión etiquetada con el cliente" .-> R["Rol de datos"]
     R -. "Partición TENANT# de ese cliente" .-> D
 ```
 
