@@ -2,14 +2,7 @@
 
 Una parte pequeña y funcional del diseño: crear, listar y leer recursos que pertenecen a un cliente. **Nunca se ha desplegado.** Está probada sin conexión. [English version](README.md)
 
-```mermaid
-flowchart LR
-    U["Usuario"] -. JWT .-> A["HTTP API"]
-    A -.-> L["Lambda"]
-    L -. "1. Solo la partición USER#" .-> D[("DynamoDB")]
-    L -. "2. Sesión etiquetada con el cliente" .-> R["Rol de datos"]
-    R -. "Partición TENANT# de ese cliente" .-> D
-```
+![La API usa una identidad verificada, una consulta de membresía y una sesión etiquetada para limitar DynamoDB a una empresa. Las pruebas simulan los servicios.](../assets/architecture-es.svg)
 
 ## Por qué dos capas
 

@@ -16,24 +16,13 @@
 
 ## Qué existe y qué es diseño
 
-```mermaid
-flowchart TB
-    subgraph C[Primer corte: código probado sin AWS]
-        A["HTTP API con<br/>Cognito"] --> L["Lambda"] -->|credencial por cliente| D[("DynamoDB")]
-    end
-    subgraph P[Solo diseño, sin código]
-        Q["Tareas en<br/>segundo plano"]
-        B["Planes y<br/>facturación"]
-        O["Operación y<br/>alarmas"]
-    end
-    L -.-> Q
-    D -.-> B
-    L -.-> O
-    classDef propuesto stroke-dasharray: 5 5
-    class Q,B,O propuesto
-```
+![La API usa una identidad verificada, una consulta de membresía y una sesión etiquetada para limitar DynamoDB a una empresa. Las pruebas simulan los servicios.](assets/architecture-es.svg)
 
-El diseño completo tiene [14 diagramas](architecture/) y [cinco partes](docs/STACK-CONTRACTS.md) con sus límites.
+Los dos símbolos de DynamoDB representan una sola tabla. La función verifica la membresía antes de solicitar una sesión etiquetada para esa empresa. Falta comprobar la política de IAM en AWS.
+
+[Ampliar diagrama](assets/architecture-es.svg) · [Detalle técnico](architecture/diagrams/README.md) · [Implementación](first-slice/app/handler.py) · [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/)
+
+Los [cinco contratos de infraestructura](docs/STACK-CONTRACTS.md) describen el diseño completo. [Ejecuta las pruebas de aislamiento](first-slice/README.es.md).
 
 ## Pruébalo
 
