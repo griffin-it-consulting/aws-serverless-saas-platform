@@ -8,11 +8,19 @@ ROOT = Path(__file__).resolve().parents[1]
 EXCLUDED = {'.git', 'dist', '.venv', '__pycache__', 'node_modules', '.terraform', 'work'}
 NAME = 'aws-serverless-saas-platform-architecture-v3.zip'
 
-def sources():
-    for path in sorted(ROOT.rglob('*')):
-        relative = path.relative_to(ROOT)
-        if not path.is_file() or any(part in EXCLUDED for part in relative.parts):
+def tree(folder):
+    # Prune before descending: provider folders can exceed the Windows path limit.
+    for path in folder.iterdir():
+        if path.name in EXCLUDED:
             continue
+        if path.is_dir():
+            yield from tree(path)
+        else:
+            yield path
+
+def sources():
+    for path in sorted(tree(ROOT)):
+        relative = path.relative_to(ROOT)
         if path.name == 'manifest.json':
             continue
         if path.name.startswith('.env') or path.suffix in {'.tfstate', '.tfplan', '.pyc'}:
