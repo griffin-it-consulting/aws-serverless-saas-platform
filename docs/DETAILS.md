@@ -74,11 +74,11 @@ Local test with synthetic data. See [Try it](#try-it) for the commands.
 
 ## Architecture
 
-![Local test · event contract. JSON event → Python → In-memory state. Proposed AWS design · not deployed. API Gateway → AWS Lambda → DynamoDB.](../assets/architecture-en.svg)
+![The API uses a verified subject, a membership lookup and a tagged session to restrict DynamoDB access to one tenant. Tests use simulated services.](../assets/architecture-en.svg)
 
-**What happens after a restart?** The example detects duplicates in a single process. A restart clears its history. Isolation in AWS requires an implementation with persistent state.
+Both DynamoDB symbols refer to one table. The function checks membership first, then requests a session tagged for the selected tenant. IAM enforcement still needs a live test.
 
-**Next validation.** Replay the event across a restart and check for one durable transition. Independently verify that a different tenant cannot read the record.
+[First slice](../first-slice/README.md) · [Membership check](../first-slice/app/handler.py)
 
 [Architecture view](../assets/architecture-en.svg) · [Simulator](../scripts/replay.py) · [Console test](../tests/test_replay_console.py) · [Related screenshot](../assets/local-test/02-pruebas.png)
 

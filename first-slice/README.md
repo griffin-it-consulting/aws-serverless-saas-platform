@@ -2,14 +2,7 @@
 
 A small working cut of the design: create, list and read resources that belong to one tenant. **It has never been deployed.** It is tested offline. [Versión en español](README.es.md)
 
-```mermaid
-flowchart LR
-    U["User"] -. JWT .-> A["HTTP API"]
-    A -.-> L["Lambda"]
-    L -. "1. USER# partition only" .-> D[("DynamoDB")]
-    L -. "2. session tagged with the tenant" .-> R["Data role"]
-    R -. "TENANT# partition of that tenant" .-> D
-```
+![The API uses a verified subject, a membership lookup and a tagged session to restrict DynamoDB access to one tenant. Tests use simulated services.](../assets/architecture-en.svg)
 
 ## Why two layers
 

@@ -1,6 +1,8 @@
 # Architecture diagrams
 
-All fourteen diagrams describe a proposed design. They are specifications: [none of it is implemented yet](../../VALIDATION.md#not-implemented). SVG is the visual source and Mermaid provides an editable graph representation. The JSON catalog records node, edge and design-note content.
+These diagrams describe the target design. The [first API slice](../../first-slice/README.md) has offline tests. The [overview](../../README.md#architecture) separates the implementation from the proposed asynchronous workflow.
+
+Symbols from [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/), July 2026. These independent designs are maintained by Griffin IT Consulting.
 
 ## High-Level AWS Architecture
 

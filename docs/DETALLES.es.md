@@ -74,11 +74,11 @@ Prueba local con datos ficticios. Los comandos para repetirla figuran en [Pruéb
 
 ## Arquitectura
 
-![Prueba local · contrato de eventos. Evento JSON → Python → Memoria local. Diseño AWS propuesto · sin desplegar. API Gateway → AWS Lambda → DynamoDB.](../assets/architecture-es.svg)
+![La API usa una identidad verificada, una consulta de membresía y una sesión etiquetada para limitar DynamoDB a una empresa. Las pruebas simulan los servicios.](../assets/architecture-es.svg)
 
-**¿Qué ocurre tras reiniciar el proceso?** El ejemplo detecta duplicados dentro del proceso. Al reiniciarlo se pierde el historial. El aislamiento en AWS requiere una implementación con estado persistente.
+Los dos símbolos de DynamoDB representan una sola tabla. La función verifica la membresía antes de solicitar una sesión etiquetada para esa empresa. Falta comprobar la política de IAM en AWS.
 
-**Próxima validación.** Repetir el evento tras un reinicio y comprobar una sola transición persistente. Verificar por separado que otra empresa no pueda leer el registro.
+[Primer corte](../first-slice/README.es.md) · [Verificación de membresía](../first-slice/app/handler.py)
 
 [Vista de arquitectura](../assets/architecture-es.svg) · [Simulador](../scripts/replay.py) · [Prueba de consola](../tests/test_replay_console.py) · [Ver captura relacionada](../assets/local-test/02-pruebas.png)
 

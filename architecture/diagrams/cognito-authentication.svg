@@ -1,36 +1,67 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="820" viewBox="0 0 1280 820" role="img">
-<title>Cognito Authentication Flow</title>
-<rect width="1280" height="820" fill="#f0f6fa"/>
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#426b83"/></marker></defs>
-<g font-family="Arial, Helvetica, sans-serif">
-<text x="56" y="62" fill="#10263c" font-size="30" font-weight="700">Cognito Authentication Flow</text>
-<text x="56" y="98" fill="#426b83" font-size="15">AWS SERVERLESS SAAS PLATFORM · PROPOSED DESIGN</text>
-<path d="M540 190 L740 190" stroke="#426b83" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
-<path d="M960 235 L320 305" stroke="#426b83" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
-<path d="M540 350 L740 350" stroke="#426b83" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
-<path d="M960 395 L320 465" stroke="#426b83" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
-<path d="M540 510 L740 510" stroke="#426b83" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
-<rect x="100" y="145" width="440" height="90" rx="12" fill="#ffffff" stroke="#adc3d3"/>
-<text x="120" y="180" fill="#426b83" font-size="14">01</text>
-<text x="120" y="210" fill="#10263c" font-size="20">Browser public client</text>
-<rect x="740" y="145" width="440" height="90" rx="12" fill="#ffffff" stroke="#adc3d3"/>
-<text x="760" y="180" fill="#426b83" font-size="14">02</text>
-<text x="760" y="210" fill="#10263c" font-size="20">Cognito authorization endpoint</text>
-<rect x="100" y="305" width="440" height="90" rx="12" fill="#ffffff" stroke="#adc3d3"/>
-<text x="120" y="340" fill="#426b83" font-size="14">03</text>
-<text x="120" y="370" fill="#10263c" font-size="20">Authorization code + state</text>
-<rect x="740" y="305" width="440" height="90" rx="12" fill="#ffffff" stroke="#adc3d3"/>
-<text x="760" y="340" fill="#426b83" font-size="14">04</text>
-<text x="760" y="370" fill="#10263c" font-size="20">PKCE token exchange</text>
-<rect x="100" y="465" width="440" height="90" rx="12" fill="#ffffff" stroke="#adc3d3"/>
-<text x="120" y="500" fill="#426b83" font-size="14">05</text>
-<text x="120" y="530" fill="#10263c" font-size="20">Access token</text>
-<rect x="740" y="465" width="440" height="90" rx="12" fill="#ffffff" stroke="#adc3d3"/>
-<text x="760" y="500" fill="#426b83" font-size="14">06</text>
-<text x="760" y="530" fill="#10263c" font-size="20">API Gateway JWT authorizer</text>
-<text x="56" y="600" fill="#385b73" font-size="16">01 → 02   PKCE S256 + state</text>
-<text x="56" y="625" fill="#385b73" font-size="16">02 → 03   Exact callback URI</text>
-<text x="56" y="650" fill="#385b73" font-size="16">03 → 04   Validate state</text>
-<text x="56" y="675" fill="#385b73" font-size="16">04 → 05   Code verifier</text>
-<text x="56" y="700" fill="#385b73" font-size="16">05 → 06   Bearer token + required scope</text>
-<text x="56" y="780" fill="#5c7486" font-size="14">Architecture specification · implementation and AWS integration verification pending</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="643" viewBox="0 0 1280 643" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, Helvetica, sans-serif">
+<title id="title">Cognito Authentication Flow</title>
+<desc id="desc">The public app client has no client secret. Backend verifies token_use and tenant authorization. Token storage and refresh require implementation and security testing.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" refX="9" refY="5" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0 L10 5 L0 10 L2.5 5Z" fill="#364A5B"/></marker>
+<symbol id="icon-client" viewBox="0 0 48 48"><g id="client-0" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <path d="M42.299,38.773 L42.299,40.696 C42.299,41.134 41.945,41.49 41.506,41.49 L30.762,41.49 C30.323,41.49 29.968,41.134 29.968,40.696 L29.968,38.773 C29.968,38.335 30.323,37.98 30.762,37.98 L41.506,37.98 C41.945,37.98 42.299,38.335 42.299,38.773 L42.299,38.773 Z M43.797,42.399 C43.797,42.754 43.508,43.044 43.153,43.044 L4.645,43.044 C4.289,43.044 4,42.754 4,42.399 L4,37.011 C4,36.656 4.289,36.367 4.645,36.367 L43.153,36.367 C43.508,36.367 43.797,36.656 43.797,37.011 L43.797,42.399 Z M43.153,34.367 L4.645,34.367 C3.187,34.367 2,35.553 2,37.011 L2,42.399 C2,43.857 3.187,45.044 4.645,45.044 L43.153,45.044 C44.611,45.044 45.797,43.857 45.797,42.399 L45.797,37.011 C45.797,35.553 44.611,34.367 43.153,34.367 L43.153,34.367 Z M7.501,27.21 L40.264,27.21 L40.264,7.502 L7.501,7.502 L7.501,27.21 Z M40.842,5.502 L6.924,5.502 C6.14,5.502 5.501,6.139 5.501,6.923 L5.501,27.788 C5.501,28.572 6.14,29.21 6.924,29.21 L40.842,29.21 C41.626,29.21 42.264,28.572 42.264,27.788 L42.264,6.923 C42.264,6.139 41.626,5.502 40.842,5.502 L40.842,5.502 Z M43.797,30.067 C43.797,30.422 43.508,30.711 43.153,30.711 L4.645,30.711 C4.289,30.711 4,30.422 4,30.067 L4,4.644 C4,4.289 4.289,4 4.645,4 L43.153,4 C43.508,4 43.797,4.289 43.797,4.644 L43.797,30.067 Z M43.153,2 L4.645,2 C3.187,2 2,3.186 2,4.644 L2,30.067 C2,31.525 3.187,32.711 4.645,32.711 L43.153,32.711 C44.611,32.711 45.797,31.525 45.797,30.067 L45.797,4.644 C45.797,3.186 44.611,2 43.153,2 L43.153,2 Z" id="client-1" fill="#232F3D"></path>
+    </g></symbol>
+<symbol id="icon-cog" viewBox="0 0 80 80"><g id="cog-0" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="cog-1" fill="#DD344C">
+            <rect id="cog-2" x="0" y="0" width="80" height="80"></rect>
+        </g>
+        <path d="M16.9635609,35.8079225 L29.8688192,35.8079225 L29.8688192,33.8253841 L16.9635609,33.8253841 L16.9635609,35.8079225 Z M61.3755183,50.2308895 L62.7792133,51.6325441 L55.4073327,58.9937093 C55.2127611,59.1870067 54.9586268,59.2841511 54.7054852,59.2841511 C54.4513509,59.2841511 54.1972166,59.1870067 54.0036377,58.9937093 L50.294865,55.2913188 L51.69856,53.8896641 L54.7054852,56.8912273 L61.3755183,50.2308895 Z M65.9439798,55.6937741 C65.7176414,57.5573602 64.9592093,59.29109 63.7471077,60.708605 C62.8864262,61.7157345 61.7994064,62.5484006 60.604181,63.1154066 C59.0009508,63.8757101 57.2200251,64.1641694 55.4460485,63.9480727 C53.7207147,63.7379237 52.0946522,63.057913 50.7396,61.9823859 C48.1367087,59.9155896 46.8223578,56.7108163 47.2224208,53.4088985 C47.6006441,50.2883831 49.4917608,47.5663578 52.2802893,46.127035 C53.6164799,45.4381029 55.0797377,45.0842198 56.5697987,45.0842198 C56.9519928,45.0842198 57.3371652,45.1080102 57.7213448,45.1545999 C60.8344902,45.534256 63.549558,47.4365016 64.9810489,50.2427847 C65.839745,51.9259598 66.1723036,53.8113538 65.9439798,55.6937741 L65.9439798,55.6937741 Z M66.750062,49.3437035 C65.0177793,45.9476152 61.731902,43.6458881 57.9615811,43.1869305 C55.6813213,42.9083838 53.4030468,43.3167868 51.3689796,44.3655496 C47.9957436,46.1062183 45.7085347,49.3982233 45.2508944,53.1709939 C44.7684363,57.1608525 46.3577685,61.0357238 49.5046661,63.5347135 C51.1456193,64.8372412 53.1171457,65.6609859 55.2048194,65.9157421 C55.6674233,65.9722445 56.1300272,66 56.5916383,66 C58.2713073,66 59.9301294,65.6292653 61.455928,64.9056388 C62.9023096,64.2196805 64.2176533,63.212551 65.2570229,61.9952724 C66.7232588,60.2803767 67.6425103,58.1838423 67.9155061,55.9316787 C68.1914801,53.6567158 67.788439,51.3787792 66.750062,49.3437035 L66.750062,49.3437035 Z M26.8906827,41.7555378 L30.8615314,41.7555378 L30.8615314,39.7729994 L26.8906827,39.7729994 L26.8906827,41.7555378 Z M16.9635609,41.7555378 L24.9052583,41.7555378 L24.9052583,39.7729994 L16.9635609,39.7729994 L16.9635609,41.7555378 Z M16.1058576,15.9825384 L60.5078879,15.9825384 C61.6773028,15.9825384 62.6283211,17.1393496 62.6283211,18.5608296 L62.6283211,25.8952305 L59.6501845,25.8952305 L59.6501845,20.9388844 C59.6501845,20.3917038 59.2064422,19.9476152 58.6574724,19.9476152 L35.8250923,19.9476152 C35.2761224,19.9476152 34.8323801,20.3917038 34.8323801,20.9388844 L34.8323801,25.8952305 L13.9854244,25.8952305 L13.9854244,18.5608296 C13.9854244,17.16314 14.9572896,15.9825384 16.1058576,15.9825384 L16.1058576,15.9825384 Z M47.256173,25.6077624 C49.5612507,25.6077624 51.436484,27.4614358 51.436484,29.7393725 C51.436484,31.2411453 50.6075693,32.6229746 49.2733642,33.3466011 C48.0066634,34.0335507 46.4798721,34.0246292 45.2300474,33.3475924 C43.9008058,32.6219833 43.075862,31.240154 43.075862,29.7393725 C43.075862,27.4614358 44.9501026,25.6077624 47.256173,25.6077624 L47.256173,25.6077624 Z M13.9854244,47.1083915 L13.9854244,27.8777689 L34.8323801,27.8777689 L34.8323801,44.7293454 C34.8323801,45.2775173 35.2761224,45.7206146 35.8250923,45.7206146 L46.2029054,45.7206146 L46.2029054,43.7380762 L37.9117733,43.7380762 C37.9981392,39.7710168 40.6357755,36.3441992 44.4338923,35.249838 C46.1890074,36.0696176 48.2846228,36.0775478 50.0665412,35.2488467 C52.2286683,35.8733463 54.1207777,37.3176255 55.2931708,39.2535743 L56.9917013,38.2266194 C55.7885342,36.2430897 53.9629365,34.6947272 51.8454814,33.7946548 C52.8381936,32.694346 53.4219083,31.2629532 53.4219083,29.7393725 C53.4219083,26.3680659 50.6552195,23.625224 47.256173,23.625224 C43.8561338,23.625224 41.0904377,26.3680659 41.0904377,29.7393725 C41.0904377,31.2570056 41.6681962,32.683442 42.6539593,33.7837508 C40.0004397,34.8999199 37.9276567,36.9924892 36.8178045,39.572763 L36.8178045,21.9301536 L57.6647602,21.9301536 L57.6647602,37.7904609 L59.6501845,37.7904609 L59.6501845,27.8777689 L62.6283211,27.8777689 L62.6293138,42.746807 L64.6147382,42.746807 L64.6137454,18.5608296 C64.6137454,16.0459796 62.7722643,14 60.5078879,14 L16.1058576,14 C13.8414811,14 12,16.0459796 12,18.5608296 L12,47.1083915 C12,49.6232415 13.8414811,51.6682298 16.1058576,51.6682298 L42.7740775,51.6682298 L42.7740775,49.6856914 L16.1058576,49.6856914 C14.9572896,49.6856914 13.9854244,48.5060811 13.9854244,47.1083915 L13.9854244,47.1083915 Z" id="cog-3" fill="#FFFFFF"></path>
+    </g></symbol>
+<symbol id="icon-key" viewBox="0 0 48 48"><g id="key-0" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <path d="M13,18 L24,18 L24,16 L13,16 L13,18 Z M13,11 L35,11 L35,9 L13,9 L13,11 Z M30.083,37.532 C29.276,37.829 28.409,38 27.5,38 C26.654,38 25.843,37.852 25.083,37.593 L25.083,42.84 L27.104,41.126 C27.489,40.798 28.06,40.811 28.433,41.158 L30.083,42.699 L30.083,37.532 Z M27.5,36 C30.532,36 33,33.533 33,30.5 C33,27.467 30.532,25 27.5,25 C24.468,25 22,27.467 22,30.5 C22,33.533 24.468,36 27.5,36 L27.5,36 Z M32.083,36.424 L32.083,45 C32.083,45.398 31.847,45.758 31.481,45.917 C31.354,45.972 31.218,46 31.083,46 C30.835,46 30.59,45.907 30.4,45.731 L27.719,43.227 L24.729,45.763 C24.433,46.015 24.015,46.071 23.663,45.907 C23.31,45.743 23.083,45.389 23.083,45 L23.083,36.548 C21.218,35.182 20,32.983 20,30.5 C20,26.364 23.364,23 27.5,23 C31.636,23 35,26.364 35,30.5 C35,32.909 33.854,35.05 32.083,36.424 L32.083,36.424 Z M40,3 L40,40 C40,40.552 39.553,41 39,41 L34,41 L34,39 L38,39 L38,4 L10,4 L10,39 L21,39 L21,41 L9,41 C8.447,41 8,40.552 8,40 L8,3 C8,2.448 8.447,2 9,2 L39,2 C39.553,2 40,2.448 40,3 L40,3 Z" id="key-1" fill="#232F3D"></path>
+    </g></symbol>
+<symbol id="icon-api" viewBox="0 0 80 80"><g id="api-0">
+<g id="api-1">
+<rect id="api-2" width="80" height="80" fill="#8C4FFF"/>
+</g>
+<g id="api-3">
+<path id="api-4" fill-rule="evenodd" clip-rule="evenodd" d="M34.065 55.6324H37V53.6153H34.065V55.6324ZM39 55.6324H42V53.6153H39V55.6324ZM27 14.6295L14 21.0821V61.1934L27 65.5896V14.6295ZM29 27.3934V53.6153H32V55.6324H29V66.9915C29 67.3162 28.845 67.6208 28.584 67.8104C28.412 67.9355 28.207 68 28 68C27.894 68 27.786 67.9829 27.682 67.9476L12.682 62.8756C12.274 62.7375 12 62.3522 12 61.9196V20.4537C12 20.0705 12.217 19.7185 12.559 19.5491L27.559 12.1041C27.868 11.9498 28.235 11.9679 28.528 12.1525C28.821 12.3361 29 12.6598 29 13.0087V25.3764H32V27.3934H29ZM44 55.6324H47V53.6153H44V55.6324ZM44.065 27.3934H47V25.3764H44.065V27.3934ZM39.065 27.3934H42V25.3764H39.065V27.3934ZM34.065 27.3934H37V25.3764H34.065V27.3934ZM66 21.0821L53 14.6295V65.5896L66 61.1934V21.0821ZM68 61.9196C68 62.3522 67.726 62.7375 67.318 62.8756L52.318 67.9476C52.214 67.9829 52.106 68 52 68C51.793 68 51.588 67.9355 51.416 67.8104C51.155 67.6208 51 67.3162 51 66.9915V55.6324H49.065V53.6153H51V27.3934H49.065V25.3764H51V13.0087C51 12.6598 51.179 12.3361 51.472 12.1525C51.765 11.9679 52.131 11.9498 52.441 12.1041L67.441 19.5491C67.783 19.7185 68 20.0705 68 20.4537V61.9196ZM42.934 33.8067L41.066 33.0826L36.066 46.1935L37.934 46.9176L42.934 33.8067ZM49.707 40.2089C50.098 39.8145 50.098 39.1761 49.707 38.7828L45.707 34.7487L44.293 36.1747L47.586 39.4958L44.293 42.8169L45.707 44.243L49.707 40.2089ZM34.293 44.243L30.293 40.2089C29.902 39.8145 29.902 39.1761 30.293 38.7828L34.293 34.7487L35.707 36.1747L32.414 39.4958L35.707 42.8169L34.293 44.243Z" fill="white"/>
+</g>
+</g></symbol>
+</defs>
+<rect x="0" y="0" width="1280" height="643" fill="white" stroke="none" stroke-width="1.7"/>
+<text x="30" y="47" font-size="32" font-weight="700" text-anchor="start" fill="#232F3E">Cognito Authentication Flow</text>
+<text x="1250" y="45" font-size="18" font-weight="700" text-anchor="end" fill="#116B9E">SaaS   /   Target design</text>
+<rect x="28" y="83" width="1224" height="484" fill="#f8fafc" stroke="#667C8B" stroke-width="1.7"/>
+<text x="43" y="108" font-size="19" font-weight="700" text-anchor="start" fill="#232F3E">Architecture contract   /   04 of 14</text>
+<g data-service="client">
+<use xlink:href="#icon-client" x="177.0" y="160.0" width="66" height="66"/>
+<text x="210" y="252.0" font-size="21" font-weight="700" text-anchor="middle" fill="#232F3E">Browser public client</text>
+</g>
+<g data-service="cog">
+<use xlink:href="#icon-cog" x="607.0" y="160.0" width="66" height="66"/>
+<text x="640" y="252.0" font-size="21" font-weight="700" text-anchor="middle" fill="#232F3E">Cognito authorization endpoint</text>
+</g>
+<g data-service="key">
+<use xlink:href="#icon-key" x="1037.0" y="160.0" width="66" height="66"/>
+<text x="1070" y="252.0" font-size="21" font-weight="700" text-anchor="middle" fill="#232F3E">Authorization code + state</text>
+</g>
+<g data-service="cog">
+<use xlink:href="#icon-cog" x="1037.0" y="411.0" width="66" height="66"/>
+<text x="1070" y="503.0" font-size="21" font-weight="700" text-anchor="middle" fill="#232F3E">PKCE token exchange</text>
+</g>
+<g data-service="key">
+<use xlink:href="#icon-key" x="607.0" y="411.0" width="66" height="66"/>
+<text x="640" y="503.0" font-size="21" font-weight="700" text-anchor="middle" fill="#232F3E">Access token</text>
+</g>
+<g data-service="api">
+<use xlink:href="#icon-api" x="177.0" y="411.0" width="66" height="66"/>
+<text x="210" y="503.0" font-size="21" font-weight="700" text-anchor="middle" fill="#232F3E">API Gateway JWT authorizer</text>
+</g>
+<path d="M253 193 L596 193" stroke="#364A5B" stroke-width="2.4" fill="none" marker-end="url(#arrow)"/>
+<text x="425.0" y="180" font-size="17" font-weight="400" text-anchor="middle" fill="#42596A">PKCE S256 + state</text>
+<path d="M683 193 L1026 193" stroke="#364A5B" stroke-width="2.4" fill="none" marker-end="url(#arrow)"/>
+<text x="855.0" y="180" font-size="17" font-weight="400" text-anchor="middle" fill="#42596A">Exact callback URI</text>
+<path d="M1070 266 L1070 397" stroke="#364A5B" stroke-width="2.4" fill="none" marker-end="url(#arrow)"/>
+<text x="1053" y="350" font-size="17" font-weight="400" text-anchor="end" fill="#42596A">Validate state</text>
+<path d="M1027 444 L684 444" stroke="#364A5B" stroke-width="2.4" fill="none" marker-end="url(#arrow)"/>
+<text x="855.0" y="431" font-size="17" font-weight="400" text-anchor="middle" fill="#42596A">Code verifier</text>
+<path d="M597 444 L254 444" stroke="#364A5B" stroke-width="2.4" fill="none" marker-end="url(#arrow)"/>
+<text x="425.0" y="431" font-size="17" font-weight="400" text-anchor="middle" fill="#42596A">Bearer token + required scope</text>
+<text x="32" y="612" font-size="19" font-weight="400" text-anchor="start" fill="#42596A">Proposed design. Only the first API slice has offline implementation tests.</text>
+</svg>

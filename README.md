@@ -16,24 +16,13 @@
 
 ## What exists and what is design
 
-```mermaid
-flowchart TB
-    subgraph C[First slice: code tested without AWS]
-        A["HTTP API with<br/>Cognito"] --> L["Lambda"] -->|one-customer credential| D[("DynamoDB")]
-    end
-    subgraph P[Design only, no code]
-        Q["Background<br/>jobs"]
-        B["Plans and<br/>billing"]
-        O["Operations and<br/>alarms"]
-    end
-    L -.-> Q
-    D -.-> B
-    L -.-> O
-    classDef proposed stroke-dasharray: 5 5
-    class Q,B,O proposed
-```
+![The API uses a verified subject, a membership lookup and a tagged session to restrict DynamoDB access to one tenant. Tests use simulated services.](assets/architecture-en.svg)
 
-The complete design has [14 diagrams](architecture/) and [five parts](docs/STACK-CONTRACTS.md) with their limits.
+Both DynamoDB symbols refer to one table. The function checks membership first, then requests a session tagged for the selected tenant. IAM enforcement still needs a live test.
+
+[Open full size](assets/architecture-en.svg) · [Detailed views](architecture/diagrams/README.md) · [Implementation](first-slice/app/handler.py) · [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/)
+
+The [five stack contracts](docs/STACK-CONTRACTS.md) describe the full design. [Run the isolation tests](first-slice/README.md).
 
 ## Try it
 
