@@ -40,7 +40,21 @@ Una de las pruebas intenta leer los datos de otro cliente y comprueba que recibe
 
 ## Probada en local
 
-[![Una tarea repetida se detecta y la de otro cliente se rechaza](assets/local-test/01-tareas-repetidas-y-validacion.png)](assets/local-test/01-tareas-repetidas-y-validacion.png)
+[![Una tarea repetida se detecta y la de otro cliente se rechaza](assets/evidence-1920/01-tareas-repetidas-y-validacion.png)](assets/evidence-full-hd/01-tareas-repetidas-y-validacion.png)
+
+[Full HD · 1920 × 1080](assets/evidence-full-hd/01-tareas-repetidas-y-validacion.png) · [Sin márgenes](assets/evidence-1920/01-tareas-repetidas-y-validacion.png) · [Original](assets/local-test/01-tareas-repetidas-y-validacion.png)
+
+<details>
+<summary>Ver las 2 capturas y sus resoluciones</summary>
+
+Las ampliaciones conservan el contenido original. La versión Full HD añade márgenes para evitar recortes.
+
+| Captura | Full HD | Sin márgenes | Original |
+| --- | --- | --- | --- |
+| 01 · Reintentos y aislamiento entre clientes | [Full HD](assets/evidence-full-hd/01-tareas-repetidas-y-validacion.png) | [1920 × 915](assets/evidence-1920/01-tareas-repetidas-y-validacion.png) | [Original](assets/local-test/01-tareas-repetidas-y-validacion.png) |
+| 02 · Pruebas de contratos y reintentos | [Full HD](assets/evidence-full-hd/02-pruebas.png) | [1920 × 915](assets/evidence-1920/02-pruebas.png) | [Original](assets/local-test/02-pruebas.png) |
+
+</details>
 
 La captura es del 26 de diciembre de 2026 y muestra el simulador del diseño, anterior al primer corte: detecta una tarea repetida y rechaza la de otro cliente. [Registro](VALIDATION.md)
 
