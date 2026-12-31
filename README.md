@@ -1,4 +1,4 @@
-<img src="assets/banner.png" alt="Multi-tenant serverless design. Emanuel G. Michea, Cloud Engineer" width="100%">
+<img src="assets/banner.png" alt="Griffin IT Consulting™ · AWS SERIES 04 / 07 · Serverless SaaS · Tenant isolation · Local tests · Emanuel G. Michea" width="100%">
 
 # Multi-tenant serverless design, with a first slice in code
 
