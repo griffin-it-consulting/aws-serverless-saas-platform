@@ -40,19 +40,13 @@ One of the tests tries to read another customer's data and checks that it is rej
 
 ## Tested locally
 
-[![A repeated job is detected and another customer's job is rejected](assets/evidence-1920/01-tareas-repetidas-y-validacion.png)](assets/evidence-full-hd/01-tareas-repetidas-y-validacion.png)
-
-[Full HD · 1920 × 1080](assets/evidence-full-hd/01-tareas-repetidas-y-validacion.png) · [No margins](assets/evidence-1920/01-tareas-repetidas-y-validacion.png) · [Original](assets/local-test/01-tareas-repetidas-y-validacion.png)
+[![A repeated job is detected and another customer's job is rejected](assets/evidence-1920/01-tareas-repetidas-y-validacion.png)](assets/evidence-1920/01-tareas-repetidas-y-validacion.png)
 
 <details>
-<summary>View all 2 screenshots and resolutions</summary>
+<summary>View all 2 screenshots · 1920 px</summary>
 
-The enlargements preserve the original content. The Full HD version adds margins to avoid cropping.
-
-| Screenshot | Full HD | No margins | Original |
-| --- | --- | --- | --- |
-| 01 · Retries and tenant isolation | [Full HD](assets/evidence-full-hd/01-tareas-repetidas-y-validacion.png) | [1920 × 915](assets/evidence-1920/01-tareas-repetidas-y-validacion.png) | [Original](assets/local-test/01-tareas-repetidas-y-validacion.png) |
-| 02 · Contract and retry tests | [Full HD](assets/evidence-full-hd/02-pruebas.png) | [1920 × 915](assets/evidence-1920/02-pruebas.png) | [Original](assets/local-test/02-pruebas.png) |
+1. [Retries and tenant isolation](assets/evidence-1920/01-tareas-repetidas-y-validacion.png)
+2. [Contract and retry tests](assets/evidence-1920/02-pruebas.png)
 
 </details>
 
