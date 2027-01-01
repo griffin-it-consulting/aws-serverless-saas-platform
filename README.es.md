@@ -18,7 +18,9 @@
 
 ![La API usa una identidad verificada, una consulta de membresía y una sesión etiquetada para limitar DynamoDB a una empresa. Las pruebas simulan los servicios.](assets/architecture-es.svg)
 
-Los dos símbolos de DynamoDB representan una sola tabla. La función verifica la membresía antes de solicitar una sesión etiquetada para esa empresa. Falta comprobar la política de IAM en AWS.
+**Aislamiento entre clientes.** Los dos símbolos de DynamoDB representan una sola tabla. Lambda comprueba la membresía activa antes de solicitar una sesión de STS etiquetada con el cliente. Esto añade una llamada por solicitud y permite que la [política de IAM](first-slice/terraform/main.tf) limite el acceso a la partición que corresponde a la etiqueta.
+
+**Dos comprobaciones en AWS.** Las pruebas actuales usan servicios simulados. Con dos usuarios de Cognito, hay que verificar que la API devuelva 403 a quien no pertenece al cliente solicitado. Después, una lectura de datos del cliente B con una sesión válida del cliente A debe devolver `AccessDeniedException` en DynamoDB.
 
 [Ampliar diagrama](assets/architecture-es.svg) · [Detalle técnico](architecture/diagrams/README.md) · [Implementación](first-slice/app/handler.py) · [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/)
 
@@ -56,7 +58,7 @@ La captura es del 26 de diciembre de 2026 y muestra el simulador del diseño, an
 
 **El token dice quién eres, no a qué cliente perteneces.** La función busca esa relación en la base de datos. Así, un dato enviado por el navegador no cambia el cliente.
 
-**IAM también comprueba el cliente.** La función pide una credencial temporal marcada con un cliente, limitada a sus datos. Si la primera comprobación tiene un error, la segunda sigue en pie.
+**Alcance de la sesión.** IAM compara la clave de partición con la etiqueta de la sesión. Lambda sigue siendo responsable de comprobar que el usuario pertenece al cliente antes de solicitar esa etiqueta.
 
 **Una sola tabla para todos.** Es más simple de operar que una tabla por cliente. A cambio, el aislamiento depende de la clave de cada registro, y por eso tiene sus propias pruebas.
 

@@ -18,7 +18,9 @@
 
 ![The API uses a verified subject, a membership lookup and a tagged session to restrict DynamoDB access to one tenant. Tests use simulated services.](assets/architecture-en.svg)
 
-Both DynamoDB symbols refer to one table. The function checks membership first, then requests a session tagged for the selected tenant. IAM enforcement still needs a live test.
+**Tenant isolation.** Both DynamoDB symbols represent one table. Lambda checks active membership before requesting a tenant-tagged STS session. This adds a call per request and lets the [IAM policy](first-slice/terraform/main.tf) restrict data access to the partition that matches the tag.
+
+**Two checks in AWS.** The current tests use simulated services. With two Cognito users, verify that the API returns 403 for a nonmember. Then use a valid session for tenant A and confirm that DynamoDB returns `AccessDeniedException` for a read from tenant B.
 
 [Open full size](assets/architecture-en.svg) · [Detailed views](architecture/diagrams/README.md) · [Implementation](first-slice/app/handler.py) · [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/)
 
@@ -56,7 +58,7 @@ The screenshot is from December 26, 2026 and shows the design simulator, which c
 
 **The token says who you are, not which customer you belong to.** The function looks up that relationship in the database. Data sent by the browser cannot change the customer.
 
-**IAM checks the customer too.** The function asks for a temporary credential marked with one customer and limited to that customer's data. If the first check has a bug, the second still stands.
+**Session scope.** IAM compares the partition key with the session tag. Lambda remains responsible for verifying that the caller belongs to the tenant before it requests that tag.
 
 **A single table for everyone.** It is simpler to operate than one table per customer. In exchange, isolation depends on each record's key, which is why it has its own tests.
 
